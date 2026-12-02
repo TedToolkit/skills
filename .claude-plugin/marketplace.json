@@ -40,9 +40,9 @@
       "description": "Company-scoped hiring records, evidence-based candidate assessment, and fair interviewer planning."
     },
     {
-      "name": "tedtoolkit-hyperframes-tutorials",
-      "source": "./plugins/tedtoolkit-hyperframes-tutorials",
-      "description": "Plan, design shared visuals, script, generate Fish narration, storyboard, produce, cover, and package animated HyperFrames tutorials."
+      "name": "tedtoolkit-filmcraft-tutorials",
+      "source": "./plugins/tedtoolkit-filmcraft-tutorials",
+      "description": "Plan, design shared FilmCraft visual kits, script, generate Fish narration, storyboard, assemble and refine FilmCraft videos, cover, and package narrated tutorials."
     }
   ]
 }

@@ -1,0 +1,6 @@
+{
+  "name": "tedtoolkit-filmcraft-tutorials",
+  "version": "0.7.0",
+  "description": "Plan tutorial series and courses, design their shared FilmCraft visual kit, then review lesson outlines, script, narrate, storyboard, assemble and refine FilmCraft videos, cover, validate, and package narrated tutorials.",
+  "skills": ["./skills/"]
+}

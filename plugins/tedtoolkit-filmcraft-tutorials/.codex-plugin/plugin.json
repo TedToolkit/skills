@@ -1,0 +1,28 @@
+{
+  "name": "tedtoolkit-filmcraft-tutorials",
+  "version": "0.7.0",
+  "description": "Plan tutorial series and courses, design their shared FilmCraft visual kit, then review lesson outlines, script, narrate, storyboard, assemble and refine FilmCraft videos, cover, validate, and package narrated tutorials.",
+  "author": {
+    "name": "TedToolkit"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "TedToolkit FilmCraft Tutorials",
+    "shortDescription": "Produce narrated FilmCraft tutorial courses",
+    "longDescription": "File-based workflows for planning multi-course tutorial series and individual courses, designing a reusable FilmCraft visual kit (.fcgt motion-graphics templates, .fcproj series templates, burned-in subtitle styles, and optional VectorCraft diagrams), reviewing and approving a lesson narrative outline before scripting, resuming production from verified state, detecting stale artifacts, co-designing scripts and provisional storyboards, generating narration with Fish Audio from a saved voice model ID, finalizing storyboards against verified timing, assembling human-editable FilmCraft timelines (combining templates, real screen recordings, and integrated burned-in subtitles), creating coherent course and lesson covers, and packaging verified offline learner releases.",
+    "developerName": "TedToolkit",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "defaultPrompt": [
+      "Plan a coherent multi-course tutorial series with explicit graduation, extension, and prerequisite routes.",
+      "Design a shared FilmCraft visual kit with reusable .fcgt templates, subtitle styling, and clear course variation for a tutorial series.",
+      "Plan a coherent tutorial course with a required Core route, optional Extension routes, a 00.00 course guide, and stable lesson workspaces.",
+      "Outline one lesson's narrative spine for review before writing its spoken script.",
+      "Resume a partially produced course from its verified state and detect stale artifacts.",
+      "Generate narration.wav from an approved narration.txt with Fish Audio.",
+      "Write each lesson's script and provisional storyboard from its approved outline, then finalize it against generated narration timing.",
+      "Assemble an editable FilmCraft project for a lesson with narration, .fcgt templates, screen recordings, and burned-in subtitle graphics.",
+      "Create a coherent course cover system and lesson covers from verified tutorial content."
+    ]
+  }
+}

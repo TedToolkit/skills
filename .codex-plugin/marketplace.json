@@ -89,10 +89,10 @@
       "category": "Productivity"
     },
     {
-      "name": "tedtoolkit-hyperframes-tutorials",
+      "name": "tedtoolkit-filmcraft-tutorials",
       "source": {
         "source": "local",
-        "path": "./plugins/tedtoolkit-hyperframes-tutorials"
+        "path": "./plugins/tedtoolkit-filmcraft-tutorials"
       },
       "policy": {
         "installation": "AVAILABLE",
