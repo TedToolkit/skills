@@ -53,10 +53,11 @@ domains as evidence only when the supplied sources establish it.
 
 ## Deliver the comparison
 
-Present this stable shape:
+Present this stable shape, placing the overall result and dimensional coverage summary first:
 
 ```md
 # Job Match
+## Fit summary
 ## Role priorities
 ## Evidence matrix
 ## Strongest alignment
@@ -67,17 +68,27 @@ Present this stable shape:
 
 The evidence matrix uses only `Supported`, `Partial`, `Not demonstrated`, `Not assessable`, or
 `Excluded as non-job-related` and
-includes requirement, priority, cited evidence, and confidence. Then present:
+includes requirement, priority, cited evidence, and confidence. Present:
 
-1. a short role summary and the highest-priority requirements;
-2. an evidence matrix with requirement, priority, status, cited evidence, and confidence;
-3. the strongest aligned themes;
-4. the most consequential evidence gaps and focused questions for the candidate;
-5. truthful terminology or content that could be surfaced more clearly;
-6. an overall fit narrative with limitations, not a false-precision hiring prediction.
+1. a top-level fit summary with the direct qualitative fit verdict, a dimensional coverage breakdown
+   derived strictly from the evidence matrix (grouping items by requirement class such as core
+   skills/responsibilities, screening/required qualifications, and preferred/transferable signals,
+   reporting exact counts of `Supported`, `Partial`, `Not demonstrated`, and `Not assessable` per
+   group while keeping `Excluded as non-job-related` out of coverage counts), and explicit callout
+   of any screening or ambiguity blockers;
+2. a short role summary and the highest-priority requirements;
+3. an evidence matrix with requirement, priority, status, cited evidence, and confidence;
+4. the strongest aligned themes;
+5. the most consequential evidence gaps and focused questions for the candidate;
+6. truthful terminology or content that could be surfaced more clearly;
+7. a fit narrative covering positioning nuances and assessment limitations, not a false-precision
+   hiring prediction.
 
-If the user wants a numerical score, disclose the weighting and calculate it only from the evidence
-matrix. Do not let repeated keywords outweigh required capabilities.
+By default, report dimensional coverage counts rather than a single aggregate percentage so
+potential screening thresholds are not masked. If the user explicitly wants a numerical score,
+disclose the weighting, exclude `Not assessable` and `Excluded as non-job-related` from the
+denominator, calculate it only from the evidence matrix, and keep screening blockers visible beside
+the score. Do not let repeated keywords outweigh required capabilities.
 
 When persisting inside a candidate workspace, write only the explicitly authorized canonical
 `applications/<company-id>/<role-id>/match.md`; do not alter `role.md` or candidate evidence.
