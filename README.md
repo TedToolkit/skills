@@ -21,7 +21,7 @@ After installing or updating a plugin, start a new task so Codex loads its curre
 | [`tedtoolkit-annotations`](plugins/tedtoolkit-annotations/) | C# XML documentation and focused API comments. |
 | [`tedtoolkit-project-development`](plugins/tedtoolkit-project-development/) | Request scoping, risk-scaled change design and implementation, optional work-item orchestration, design-principle governance, ADRs, professional review, project scaffolding, and README writing. |
 | [`tedtoolkit-communication`](plugins/tedtoolkit-communication/) | Humble, factual technical inquiries, problem feedback, and interface-use questions drafted for colleagues, maintainers, and vendors. |
-| [`tedtoolkit-career`](plugins/tedtoolkit-career/) | One candidate's factual career workspace, company and role research, evidence matching, targeted resume writing and review, and interview preparation. |
+| [`tedtoolkit-career`](plugins/tedtoolkit-career/) | A factual career workspace, complete career history exports, company and role research, evidence matching, targeted resumes and review, and interview preparation. |
 | [`tedtoolkit-hiring`](plugins/tedtoolkit-hiring/) | Company-scoped roles, canonical candidate records, role applications, evidence-based assessments, and fair interviewer plans. |
 | [`tedtoolkit-filmcraft-tutorials`](plugins/tedtoolkit-filmcraft-tutorials/) | Planning tutorial series and courses, designing shared FilmCraft visual kits, resuming production, co-designing scripts and storyboards, generating Fish narration, assembling and refining FilmCraft videos and covers, and packaging verified offline courses. |
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "Write Resume"
-  short_description: "Write a supported company-role Markdown resume"
-  default_prompt: "Use $write-resume to create final Markdown resume copy for this identified company and role from supported evidence."
+  short_description: "Write a targeted resume draft for human review"
+  default_prompt: "Use $write-resume to draft a targeted resume that preserves my substantive experience and marks decisions I should review."

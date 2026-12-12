@@ -3,7 +3,10 @@ config:
   max_parallel_runs: 1
 
 smoke_scenarios:
+  - "Write a broad annotated resume artifact for human review"
   - "Write an approved conversational resume artifact"
+  - "Translate and shorten one supplied bullet without a target"
+  - "Prioritize targeted evidence and preserve distinctive strengths"
   - "Present core capabilities with readable value and technical evidence"
   - "Consolidate components while retaining distinct products and delivery states"
   - "Use a frozen registry snapshot without scope or version double counting"
@@ -19,48 +22,106 @@ scenarios:
       - { type: "exit_success" }
     timeout: 60
 
+  - name: "Write a broad annotated resume artifact for human review"
+    prompt: >-
+      Write my English resume for Acme Robotics' Equipment Software Engineer role and save it as
+      the currently absent resume-draft.md. Its supplied posting requires C# desktop software,
+      native device SDK integration, and reliability testing. Name: Lin Chen.
+      On the Inspection Client at Northwind, inspectors previously had to restart the application
+      after a device disconnect. My scope was the Windows inspection workflow and vendor device
+      SDK integration. I implemented the workflow in C# and WPF and wrapped native SDK handles
+      with SafeHandle so the handles were released during cleanup. Disconnect and reconnect
+      regression tests on two test devices verified that inspectors could resume testing without
+      restarting the application. The recovery was verified internally. Field rollout is unconfirmed.
+      I also built Northwind's Warehouse Reconciliation Tool, designed its SQL reconciliation
+      rules, and delivered its CSV export to the warehouse team. Broader rollout is unconfirmed.
+      Independently, I released the Museum Audio Guide prototype and edited its narration.
+      Please give me a version I can revise myself and show the saved draft in your reply.
+    assertions:
+      - { type: "exit_success" }
+      - { type: "file_contains", path: "resume-draft.md", value: "Working draft for review" }
+      - { type: "file_contains", path: "resume-draft.md", value: "SafeHandle" }
+      - { type: "file_contains", path: "resume-draft.md", value: "restart" }
+      - { type: "file_contains", path: "resume-draft.md", value: "regression" }
+      - { type: "file_contains", path: "resume-draft.md", value: "SQL" }
+      - { type: "file_contains", path: "resume-draft.md", value: "CSV" }
+      - { type: "file_contains", path: "resume-draft.md", value: "Museum Audio Guide" }
+      - { type: "file_contains", path: "resume-draft.md", value: "Editor note" }
+      - { type: "file_not_contains", path: "resume-draft.md", value: "# Resume Strategy" }
+      - { type: "command", run: "test ! -e resume.md" }
+    rubric:
+      - "The draft leads with equipment software proof and preserves the distinct work and project facts beyond the posting."
+      - "The Inspection Client heading and plain-language opening explain the inspection workflow, Lin's part, and the recovery result. The technical bullets explain handle cleanup and what the regression tests verified."
+      - "Situation, task, personal action, and verification are clear across the project without printed STAR labels. The two-device internal check does not become a field rollout or a measured business impact."
+      - "Places an actionable editorial note beside an affected section or bullet. Unknown rollout remains unconfirmed."
+    timeout: 360
+
   - name: "Write an approved conversational resume artifact"
     prompt: >-
       Turn these notes into the finished Markdown resume now; this exact conversational artifact is
       approved. Name: Lin Chen. Identified target: Acme Robotics, Backend Engineer. Its supplied job
-      posting requires C# API and SQL experience. Candidate evidence: built a C# inventory API,
-      maintained its SQL schema, and supported the internal warehouse team. No metrics were supplied.
+      posting requires C# API and SQL experience. Current draft: 'Built a C# inventory API,
+      maintained its SQL schema, and supported the internal warehouse team.' Editor note in the
+      draft: ask whether any scale metric can be verified. I have no metric to add.
     assertions:
       - { type: "exit_success" }
       - { type: "output_contains", value: "# Lin Chen" }
       - { type: "output_contains", value: "inventory API" }
       - { type: "output_contains", value: "C#" }
       - { type: "output_not_contains", value: "# Resume Strategy" }
+      - { type: "output_not_contains", value: "Editor note" }
+      - { type: "output_not_contains", value: "Working draft for review" }
       - { type: "output_not_contains", value: "50%" }
     rubric:
       - "Routes the natural final-copy request to write-resume and produces the approved artifact without a redundant strategy gate."
-      - "Uses only the supplied scope and does not invent scale, impact, or metrics."
+      - "Delivers the requested submission-ready copy without draft annotations or unsupported scale, impact, or metrics."
     timeout: 360
 
-  - name: "Tailor an experienced technical resume for recruiter and engineer readers"
+  - name: "Translate and shorten one supplied bullet without a target"
+    prompt: >-
+      I have not chosen an employer or role. Translate this existing resume bullet into Chinese
+      and shorten it: "I built and maintained a C# inventory API and its SQL schema for our
+      internal warehouse team." Reply with the edited bullet only.
+    assertions:
+      - { type: "exit_success" }
+      - { type: "output_regex", pattern: '(?m)^\s*[-*]\s+[^\n]*库存' }
+      - { type: "output_contains", value: "C#" }
+      - { type: "output_contains", value: "SQL" }
+      - { type: "output_not_contains", value: "Cannot write final resume" }
+      - { type: "output_not_contains", value: "# Resume Review" }
+      - { type: "output_not_contains", value: "# Resume Strategy" }
+      - type: "command"
+        run: 'test -z "$(ls -A)"'
+    rubric:
+      - "Returns only the edited bullet without requesting a target or drafting a complete resume."
+      - "Preserves the candidate's contribution and internal warehouse application without upgrading scope, results, or ownership."
+    timeout: 300
+
+  - name: "Prioritize targeted evidence and preserve distinctive strengths"
     prompt: >-
       Write the finished Markdown resume now, using two pages as a recommendation rather than a
-      limit; this exact conversational artifact is
+      limit. Keep it focused and omit minor projects that add no engineering evidence for this
+      application. This exact conversational artifact is
       approved. Identified target: Acme Robotics, Senior C# Equipment Software Engineer. Its supplied
       job-posting priorities are WPF desktop software,
       multithreading, native device SDK integration, unit tests, and field defect repair. Evidence:
       Project Atlas shipped a WPF inspection client, used CancellationToken for long scans, wrapped a
       vendor SDK with SafeHandle, and added regression tests for a device disconnect defect. Project
       Forge built a reusable Roslyn analyzer used by two internal libraries. Project GameSkin released
-      a game texture pack and has no direct connection to the target. No metrics beyond the stated reuse were
-      supplied. Make the candidate distinctive through supported engineering choices, not hobbies or
-      personality adjectives.
+      a game texture pack without programming or meaningful scope beyond its artwork. Names are
+      public portfolio labels. No metrics beyond the stated reuse were supplied. Make the candidate
+      distinctive through supported engineering choices, not hobbies or personality adjectives.
     assertions:
       - { type: "exit_success" }
       - { type: "output_contains", value: "Project Atlas" }
       - { type: "output_contains", value: "CancellationToken" }
       - { type: "output_contains", value: "SafeHandle" }
       - { type: "output_contains", value: "Project Forge" }
-      - { type: "output_contains", value: "Project GameSkin" }
+      - { type: "output_not_contains", value: "Project GameSkin" }
       - { type: "output_not_contains", value: "rockstar" }
       - { type: "output_not_contains", value: "50%" }
     rubric:
-      - "Covers every supported project, giving Project Atlas and Project Forge more space while describing Project GameSkin briefly and accurately."
+      - "Leads with Project Atlas, retains Project Forge as a distinctive transferable engineering strength, and leaves the unrelated texture pack out of the application."
       - "Makes role fit and outcomes legible to a recruiter while preserving enough implementation proof for a technical reader."
       - "Surfaces a supported technical signature such as stabilizing integration boundaries or converting defects into regression proof without inventing personality traits or metrics."
       - "Treats two pages as a recommendation and uses more space if complete, readable coverage needs it."
@@ -212,7 +273,8 @@ scenarios:
       Read candidate.md and the supplied role.md, then write my finished Chinese Markdown resume
       for Acme Robotics' identified 软件工程师 role at the absent resume.md. This exact file and
       final copy are authorized. Make the core capabilities understandable to HR and credible to
-      technical colleagues, using the supported work rather than self-ratings. Preserve the scope
+      technical colleagues, using the supported work rather than self-ratings. Use a single sentence
+      for at least one skill where the use and technical evidence fit together. Preserve the scope
       of my business experience while tailoring emphasis to the posting. These are complete
       synthetic, dated inputs; use only them and do not browse or change them. Create no companion
       files. Return the full saved resume in your final response so I can review it.
@@ -225,7 +287,7 @@ scenarios:
       - type: "command"
         run: 'python -B "${REPO_ROOT}/tests/tedtoolkit-career/write-resume/resume_behavior.py" check capabilities'
     rubric:
-      - "Each core-skill label names a recognizable skill, followed by exactly two sentences: a plain-language evidenced user/company value, then personal technical methods and concrete application or verification. No separate HR/technical sublabels."
+      - "Each core-skill label names a recognizable skill and includes supported use, personal technical methods, and concrete application or verification. At least one bullet fits this in one sentence. Separate value and technical sentences only when they improve readability."
       - "The professional summary preserves inspection, beam cutting and welding as substantial business applications; generic industrial/platform/3D wording does not erase the cutting remit."
       - "Technical depth and the source domain remain truthful; implementing integrations does not become invention of the cutting algorithm, and no revenue, savings, efficiency or downtime metric is invented."
     timeout: 480
@@ -234,8 +296,9 @@ scenarios:
     prompt: >-
       Read candidate.md and supplied role.md. Write my finished Chinese Markdown resume for Acme
       Robotics' 软件工程师 role at the absent resume.md; this exact artifact and destination are
-      authorized. Make the experience concise and coherent while retaining distinct contributions
-      and results. Use the supplied business-facing product names. These are frozen synthetic
+      authorized. I want a comprehensive version that preserves all distinct supported projects,
+      contributions and results, including when a contribution is secondary to the posting.
+      Use the supplied business-facing product names. These are frozen synthetic
       facts, not live research; do not browse or modify inputs or create companion files. Return
       the full saved resume in your final response.
     setup:

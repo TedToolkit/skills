@@ -116,9 +116,10 @@ requested it.
 | --- | --- | --- |
 | Career-profile creation, structure, import, and general maintenance | `maintain-career-profile` | Authorized profile root |
 | Guided incremental enrichment of explicitly selected existing project records | `enrich-career-project` | Selected project records |
+| Readable history of the candidate's full recorded experience | `export-career-history` | `# Career History` or the authorized Markdown export |
 | One researched target company | `research-company` | `companies/<company-id>/company.md` |
 | One researched company-role target | `research-company-role` | `applications/<company-id>/<role-id>/role.md` |
-| New, revised, translated, shortened, or tailored resume Markdown | `write-resume` | Resume copy |
+| Working drafts with editorial notes and new or revised resume Markdown | `write-resume` | Resume draft or submission-ready copy |
 | Findings or intrinsic critique without rewritten copy | `review-resume` | `# Resume Review` |
 | Candidate/job requirement comparison without copy or questions | `match-job-description` | `# Job Match` |
 | Candidate interview preparation | `prepare-for-interview` | `# Interview Preparation` |
@@ -142,4 +143,5 @@ before overwriting an existing resume or broadly restructuring an existing profi
   and the action is authorized.
 - Mask unnecessary sensitive values in reviews and comparisons.
 - If the user requests a score, disclose its evidence and weighting; do not imply false precision.
-- Keep unresolved fact questions outside artifacts that may be submitted to an employer.
+- Place unresolved fact questions in clearly marked draft annotations or after submission-ready
+  copy.

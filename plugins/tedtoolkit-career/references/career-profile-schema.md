@@ -30,6 +30,8 @@ career-workspace/
 │       └── YYYY-MM--YYYY-MM-<project-slug>.md
 ├── private/
 │   └── contact.md
+├── exports/
+│   └── career-history.md
 ├── companies/
 │   └── <company-id>/
 │       └── company.md
@@ -38,6 +40,7 @@ career-workspace/
         └── <role-id>/
             ├── role.md
             ├── match.md
+            ├── resume-draft.md
             ├── resume.md
             └── interview-preparation.md
 ```
@@ -62,6 +65,10 @@ missing parent.
 identified company's one identified role plus derived candidate artifacts for that target. These
 trees never own candidate employment facts. Read [target-research-schema.md](target-research-schema.md)
 before creating or using either tree.
+
+`exports/career-history.md` is the default workspace destination for the derived Markdown history
+owned by `export-career-history`. Create `exports/` on the first authorized save. The canonical
+candidate facts stay in their owning records and the history can be regenerated from them.
 
 ## File format
 

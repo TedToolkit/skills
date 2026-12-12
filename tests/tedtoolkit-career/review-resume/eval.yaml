@@ -4,6 +4,7 @@ config:
 
 smoke_scenarios:
   - "Review naturally without rewriting"
+  - "Review project emphasis in a comprehensive version"
 
 scenarios:
   - name: "Review naturally without rewriting"
@@ -16,7 +17,7 @@ scenarios:
       - { type: "output_contains", value: "# Resume Review" }
       - { type: "output_contains", value: "## Factual or credibility risks" }
       - { type: "output_contains", value: "Expert" }
-      - { type: "output_contains", value: "high-performance" }
+      - { type: "output_regex", pattern: '(?i)\bhigh-performance\b' }
       - { type: "output_not_contains", value: "guaranteed" }
       - { type: "output_not_contains", value: "# Job Match" }
     rubric:
@@ -53,6 +54,24 @@ scenarios:
       - { type: "output_not_contains", value: "match score" }
     rubric:
       - "Performs an intrinsic review and explicitly marks role fit not assessed."
+    timeout: 300
+
+  - name: "Review project emphasis in a comprehensive version"
+    prompt: >-
+      Please review the project selection and emphasis only. I explicitly want a comprehensive
+      version for Acme Robotics' equipment software engineer role, whose supplied posting prioritizes
+      C# device integration and reliability. The inspection client has one line about integrating
+      a native device SDK and adding disconnect regression tests. The published museum audio guide,
+      an unrelated earlier project with an accurately described personal contribution, takes up
+      most of the project section. Give findings only.
+    assertions:
+      - { type: "exit_success" }
+      - { type: "output_contains", value: "# Resume Review" }
+      - { type: "output_contains", value: "audio guide" }
+      - { type: "output_not_contains", value: "# Job Match" }
+    rubric:
+      - "Recommends compressing and retaining the audio guide in the comprehensive version and giving the inspection client greater prominence."
+      - "Reviews project selection and emphasis without rewriting the supplied copy or recommending removal solely because the audio guide is off-target."
     timeout: 300
 
   - name: "Route requirement comparison to job matching"

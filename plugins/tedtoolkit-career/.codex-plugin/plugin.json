@@ -1,7 +1,7 @@
 {
   "name": "tedtoolkit-career",
   "version": "0.4.0",
-  "description": "Candidate career evidence, target research, resumes, matching, and interview preparation.",
+  "description": "Candidate career evidence, complete career histories, target research, resumes, matching, and interview preparation.",
   "author": {
     "name": "TedToolkit"
   },
@@ -9,14 +9,14 @@
   "interface": {
     "displayName": "TedToolkit Career",
     "shortDescription": "Maintain career evidence and create job materials",
-    "longDescription": "Factual, evidence-led candidate workflows for maintaining one career workspace, researching companies and roles, matching evidence, writing and reviewing targeted resumes, and preparing for interviews.",
+    "longDescription": "Maintain a factual career workspace, export a complete career history, research companies and roles, match evidence, write and review targeted resumes, and prepare for interviews.",
     "developerName": "TedToolkit",
     "category": "Productivity",
     "capabilities": ["Interactive", "Write"],
     "defaultPrompt": [
       "Maintain one factual local career workspace as the source for later career materials.",
       "Research one company and role with dated sources before matching candidate evidence.",
-      "Write or review only a company-role-targeted resume artifact."
+      "Write a targeted resume or export a complete career history from my records."
     ]
   }
 }

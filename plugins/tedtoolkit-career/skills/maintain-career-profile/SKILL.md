@@ -17,7 +17,8 @@ Maintain a factual, reusable source for later career materials. Read
 This skill owns candidate profile creation, structure, import, and general maintenance. Route requests to
 question the candidate one item at a time and update only explicitly selected existing project
 records after each answer to `enrich-career-project`. Route target-company and role research to
-`research-company` and `research-company-role`. This skill emits no target research, resume,
+`research-company` and `research-company-role`. Route requests to write a readable history from
+the existing records to `export-career-history`. This skill emits no target research, resume,
 `# Resume Review`, `# Job Match`, or `# Interview Preparation` unless separately requested. Do not
 store a person's data inside the plugin directory.
 

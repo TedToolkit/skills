@@ -1,0 +1,4 @@
+interface:
+  display_name: "Export Career History"
+  short_description: "Write a complete career history from recorded facts"
+  default_prompt: "Use $export-career-history to turn my career workspace into a readable history of my work, education, and personal projects."

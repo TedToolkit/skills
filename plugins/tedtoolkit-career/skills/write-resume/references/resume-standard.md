@@ -4,8 +4,8 @@
 
 A good resume is:
 
-- **Targeted:** it makes fit for one role family clear while covering the candidate's supported
-  professional capabilities and projects.
+- **Targeted:** it makes fit for one role clear by emphasizing the strongest supported
+  capabilities and projects.
 - **Specific:** it shows ownership, action, constraints, scale, and results instead of self-ratings.
 - **Weighted:** it gives more space to target-relevant evidence while preserving meaningful breadth.
 - **Scannable:** the first third communicates role, level, domain, and differentiating evidence.
@@ -17,16 +17,18 @@ A good resume is:
 
 ## Dual-audience reading order
 
-Technical resumes normally serve two passes:
+Give both readers a path through the same project entry.
 
-1. **Recruiter or hiring-manager pass:** target title, domain fit, required technologies, scope,
-   chronology, and outcomes must be visible without decoding implementation jargon.
-2. **Technical pass:** ownership, constraints, architecture, failure modes, trade-offs, tests, and
-   delivery state must make the claims credible.
+1. **Scan.** Use a recognizable project name and one plain-language opening below the heading and
+   date. Show the system or workflow, the candidate's part, and a supported outcome or current
+   state. This sentence should make sense to someone unfamiliar with the implementation.
+2. **Read for evidence.** Follow with concise bullets on the candidate's own actions and the
+   mechanism, relevant constraint or trade-off, and verification that help assess the work.
+   Preserve important technical terms and tie them to what they did in this project.
 
-Write one layered resume, not two parallel versions inside the same artifact. Lead each important
-bullet with the business or system capability, defect, or delivered scope; follow with the minimum
-technical mechanism that proves the candidate did substantive work.
+For a simple project, one bullet can do both jobs. For a detailed project, use the opening to
+establish shared context. Let each following bullet add a distinct piece of evidence, such as how
+the work was implemented or what a test established.
 
 ## Content hierarchy
 
@@ -34,16 +36,17 @@ Use this default order and change it only when another order better supports the
 
 1. Name, target title, location, contact details, and professional links.
 2. Professional summary: two to four lines connecting domain, level, strengths, and proof.
-3. Core skills grouped by recognizable capabilities, with the most relevant group first; each
-   skill name is followed by a business-value sentence and a technical-capability sentence.
-4. Professional experience in reverse chronology.
+3. Core skills grouped by recognizable capabilities, with the most relevant group first.
+4. Professional experience in reverse chronology, with the strongest relevant projects first
+   within each employment entry.
 5. Projects beyond employment, including independent and open-source work.
 6. Patents, publications, awards, or certifications when supported.
-7. Education, normally concise after professional experience.
+7. Education, normally concise after professional experience. Put a credential earlier when it is
+   a material screening requirement.
 
-Remove empty, generic, unsupported, or duplicated material. Keep supported capabilities
-and projects even when the target role does not explicitly request them; use concise placement for
-less relevant material. An academic CV may use a different order and length when requested.
+Remove empty, generic, unsupported, or duplicated material. Apply the
+[project selection rules](#project-coverage-and-emphasis) to decide how much supporting breadth the
+requested version needs. An academic CV may use a different order and length when requested.
 
 ## Professional summary contract
 
@@ -80,25 +83,14 @@ seniority, tenure, ownership, or results.
 
 ## Core skills and practical breadth
 
-Write each item for HR and technical readers using this structure:
+Name a recognizable capability, then connect its supported use to personal methods, relevant
+technology, and a concrete project application, result, or verification. Make the use easy to
+recognize on a quick scan. Keep enough technical detail for a technical reader to assess the claim.
 
-`**Skill name:** Business or company value sentence. Concrete technical capability and evidence sentence.`
-
-- **Before the colon:** name the skill directly, for example “Windows desktop development,”
-  “C++ integration,” or “Performance analysis and testing.” Use a concise capability label; do not
-  turn it into a benefit sentence or slogan.
-- **First sentence after the colon:** explain in plain language what useful work, decision or
-  outcome this capability supports for a user, customer or company team. HR should be able to
-  understand this sentence without decoding the stack.
-- **Second sentence:** explain the candidate's concrete capability through personal methods,
-  relevant technologies, constraints and supported project application or result. A technical reader
-  should be able to assess the claim from this sentence.
-
-Keep these as two sentences within one bullet, without “For HR” / “For technical readers” labels.
-Semicolons may connect closely related technical evidence inside the second sentence. Name
-technologies where they help prove the capability, rather than turning the sentence into a stack
-inventory. The skill label may itself be technical; the plain-language value sentence belongs after
-its colon.
+Use one sentence when the use and evidence read clearly together. When they need room, use two:
+lead with a plain-language sentence about the supported use, then give technical methods and
+project evidence. Keep both in one bullet with a short capability label such as “Windows desktop
+development,” “C++ integration,” or “Performance analysis and testing.”
 
 A value statement identifies who can use the work and what useful workflow, decision or action it
 supports. A delivered operational capability can establish value without a monetary metric.
@@ -109,14 +101,13 @@ makes an engineering task a business benefit.
 Check each item before delivery:
 
 1. Does the label name a recognizable skill rather than a promised benefit?
-2. Read only the first sentence after the colon, hiding the label and second sentence. Can HR
-   identify a useful user or company outcome without specialist knowledge?
-3. Does the second sentence explain personal capability and relevant technical depth, with a
+2. Can a recruiter identify a useful user or company workflow, decision, or outcome?
+3. Does the item show personal capability and relevant technical depth with a
    concrete supported application, result or bounded current state?
-4. Does the value sentence stay within that evidence? When only a capability is established,
+4. Does the benefit stay within that evidence? When only a capability is established,
    describe what it makes possible without inventing savings, adoption or measured improvement.
 
-If the value sentence says only that an interface, module or library was built, translate it to the
+If the item says only that an interface, module or library was built, connect it to the
 evidenced use of that artifact. Keep the actual source domain, personal scope and delivery state.
 Technology names and self-ratings such as “strong,” “excellent” or “expert” do not establish ability.
 Leave the full project account in project experience.
@@ -125,23 +116,22 @@ Business value follows the same integrity rules as technical claims. Do not turn
 into invented revenue, cost savings, efficiency, reliability improvement or company-wide impact,
 or claim an unevidenced need at a future employer.
 
-Order capability groups by hiring relevance while covering every supported capability and practical breadth, including
-strengths beyond the posting. Group related skills and vary technical detail by evidence strength;
-do not imply equal depth in every technology or omit a distinct supported capability solely because
-it is not requested. Omit tools that were only encountered and cannot be connected to practice.
+Order capability groups by hiring relevance. Include strengths beyond the posting when they add
+distinctive or transferable proof. Group related skills and vary technical detail by evidence
+strength. In a comprehensive version, include the remaining distinct capabilities where they can be
+shown concisely. Omit tools that were only encountered and cannot be connected to practice.
 
 Fictional examples, usable only when the underlying facts are supplied:
 
-- **Device communication and recovery:** Operators can resume data collection after a device
-  interruption. Implemented C# connection-state tracking and automatic reconnection, verified by
-  disconnect regression tests.
+- **Device communication and recovery:** Implemented C# connection-state tracking and automatic
+  reconnection to resume data collection after an interruption, verified by disconnect regression
+  tests.
 - **Inspection application development:** Inspection staff can review measurements and export a
   pass/fail report. Connected a C++ analysis library to a C# desktop workflow and verified the
   measurement/report path with the supplied test cases.
 
-The labels name capabilities, the first sentences explain their use, and the second sentences show
-how the candidate delivers them. A library wrapper alone would not establish an inspection or
-reporting capability, and recovery tests alone do not establish a measured reduction in downtime.
+A library wrapper alone would not establish an inspection or reporting capability, and recovery
+tests alone do not establish a measured reduction in downtime.
 
 ## Evidence-led bullets
 
@@ -189,10 +179,18 @@ not establish an equal number of projects or products.
 
 ### Sentence patterns and engineering judgment
 
-For project experience, use the concise reasoning of system-architecture project papers in every
-bullet: connect an actual problem, objective or constraint to a personal design/action, the
-relevant technical approach, and a supported result, verification or bounded current state. Keep
-this reasoning in resume-length prose rather than expanding it into an examination essay.
+Use STAR to select and connect the facts across a project entry.
+
+- **Situation** gives the real workflow, problem, or constraint that prompted the work.
+- **Task** states the candidate's objective or area of responsibility within that situation.
+- **Action** describes what the candidate personally designed, implemented, diagnosed, or verified.
+- **Result** states what the evidence supports, such as a test result, accepted delivery, reuse,
+  measured change, or the current state of an unfinished project.
+
+Fit these facts into the project opening and evidence bullets. In a compact entry, combine them as
+the available evidence allows. Use ordinary resume prose without printed STAR labels. Keep shared
+context in the opening and let a technical bullet focus on one action or proof. If a fact is missing,
+state the supported scope and use a draft note when the gap affects an editorial decision.
 
 Useful Chinese patterns include:
 
@@ -216,11 +214,20 @@ Keep one main claim per bullet. Do not invent a problem, rationale, causal benef
 metric to fill a pattern, and do not turn team outcomes into personal implementation claims.
 If only the contribution is known, state that scope and current deliverable precisely.
 
-Fictional example, usable only when the facts are supplied:
+Fictional compact example, usable when the facts are supplied:
 
 - Supplied facts: a single-process application must support a second device; the candidate separated
   protocol parsing behind an adapter and added that device without changing the business workflow.
 - Resume wording: “在保持单进程部署的约束下，将设备协议解析与业务流程分离，通过适配接口接入第二种设备，完成既有业务流程的兼容扩展。”
+
+Fictional detailed entry:
+
+#### 设备检测工作台
+
+开发 Windows 设备检测流程，并验证设备断连后应用能够恢复检测。
+
+- 用 WPF 实现检测工作流，封装厂商设备 SDK，并用 .NET `SafeHandle` 管理原生句柄的释放。
+- 通过断连回归测试验证应用的恢复行为。
 
 [Architecture-paper writing reference](https://www.educity.cn/rk/5540657.html): its original guidance
 connects project context, constraints, choices and verified results. The patterns above are concise
@@ -286,9 +293,16 @@ candidate actually did and why the capability transfers.
 
 ## Project coverage and emphasis
 
-Inventory all supported records and capabilities, but draft around actual products, projects and
-coherent project families. Current requirements determine which projects lead and receive more
-detail; lower relevance alone is not a reason to erase a distinct supported contribution.
+Inventory supported records and capabilities before deciding how to present them. In a standard
+targeted resume, retain substantial supported projects, contributions, and outcomes across work,
+education, and independent practice. Give the fullest treatment to role requirements and
+distinctive transferable strengths. Preserve secondary work in compact entries or project families,
+including its distinctive technical facts, ownership, and results. Remove repetition,
+unsupported claims, and incidental detail.
+
+In a working draft, preserve evidence the candidate may choose to emphasize or trim. Flag a
+meaningful cut or wording choice with an editorial note. When the user requests a condensed version
+or sets a page limit, select the strongest evidence and keep the context needed to interpret it.
 
 Before drafting, classify each evidence record as a product/project, component, version/stage,
 integration adapter, supporting tool, test/benchmark, or shared asset. Map it to the actual
@@ -305,14 +319,12 @@ repository, package ID, worktree or fact record does not establish a separate pr
 - Shared libraries may serve several products. Explain that relationship once, avoiding duplicate
   delivery counts. Related but distinct products may share a clearly labeled family heading when
   their purposes, contribution boundaries and current states remain identifiable.
-- Do not merge solely because records share technology, employer or customer. Keep unrelated
-  support deliverables and experiments identifiable in a compact support group rather than
-  inventing one continuous product lifecycle.
+- Do not merge solely because records share technology, employer or customer. When including
+  unrelated support deliverables and experiments, keep them identifiable in a compact support
+  group and preserve their separate lifecycles.
 
-Complete coverage means preserving distinct capability, contribution and outcome; it does not
-require one heading per source record or repeating every implementation detail. Remove repeated
-claims and allocate evidence across the portfolio, for example desktop delivery, native integration,
-system design, reliability, domain algorithms and reusable tooling.
+Preserve the distinct contributions and outcomes of included projects. Remove repeated claims and
+allocate evidence across the sections where it helps the reader assess the candidate.
 
 ## Technical signature
 
@@ -331,16 +343,10 @@ distinctive.
 
 ## Project presentation
 
-Use this repeated structure when several named projects benefit from explicit scanning labels:
-
-1. Project heading and its own time range, following the rules below.
-2. **Responsibilities and implementation:** personal ownership, problem, method, or constraint.
-3. **Outcome or current state:** supported delivery, use, acceptance, scale, measurement, patent,
-   publication, award, or bounded ongoing state.
-
-Translate labels consistently for the resume locale. Compact achievement bullets are also valid;
-do not force labels when they add ceremony without clarity. Never add empty labels merely to make
-the layout look complete.
+For a detailed project, place the heading and time range first, then the plain-language opening
+and technical evidence bullets. Use implementation or outcome labels only when they help readers
+scan a longer entry. For a compact project, use one achievement bullet with its supported scope
+and evidence. Translate labels consistently for the resume locale.
 
 Use a `####` project heading when several projects belong to one `###` employer-role entry. Use a
 `###` heading for a standalone project. Keep role-wide achievements outside individual projects and
@@ -381,15 +387,10 @@ statistical metric is permitted as measurement context.
 
 ## Length and coverage
 
-- Treat two pages as a recommendation, not a hard limit; tenure and seniority do not determine page
-  count.
-- Use one page when every supported capability and project remains clear and readable.
-- Use two pages when that is enough for complete, readable coverage.
-- Use three or more pages when the candidate's supported capabilities and projects require them.
-
-Shorten by removing unsupported and repeated claims before compressing strong evidence into vague
-prose. Do not omit supported capabilities or projects merely to meet a page target.
-Do not repeat the same achievement in the summary, employment, project, and achievement sections.
+Size a working draft to its substantive evidence and the space needed for human review. When the
+user asks for a length target, budget space around their priorities. In a short version, remove
+repetition and incidental detail before cutting distinct supporting evidence. Avoid repeating
+the same achievement in the summary, employment, project, and achievement sections.
 
 When using multiple pages, budget them deliberately:
 

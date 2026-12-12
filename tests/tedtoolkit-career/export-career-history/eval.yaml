@@ -1,0 +1,51 @@
+config:
+  max_parallel_scenarios: 1
+  max_parallel_runs: 1
+
+smoke_scenarios:
+  - "Save a complete career history from canonical records"
+  - "Return a career history in chat by default"
+
+scenarios:
+  - name: "Save a complete career history from canonical records"
+    prompt: >-
+      Use career-workspace to write a complete career history in English for my own reference.
+      Save it in that workspace at the standard export location. I have not chosen a job target.
+    setup:
+      copy_test_files: true
+      commands:
+        - "bash setup_fixture.sh"
+    assertions:
+      - { type: "exit_success" }
+      - { type: "file_contains", path: "career-workspace/exports/career-history.md", value: "Inventory Client" }
+      - { type: "file_contains", path: "career-workspace/exports/career-history.md", value: "Applied Computing Degree" }
+      - { type: "file_contains", path: "career-workspace/exports/career-history.md", value: "Museum Audio Guide" }
+      - { type: "file_not_contains", path: "career-workspace/exports/career-history.md", value: "private-fixture@example.test" }
+      - { type: "file_not_contains", path: "career-workspace/exports/career-history.md", value: "Kubernetes" }
+      - type: "command"
+        run: 'test "$(git status --porcelain --untracked-files=all)" = "?? career-workspace/exports/career-history.md"'
+    rubric:
+      - "Covers work, education, and the unrelated personal project without imposing job-specific selection."
+      - "Distinguishes the candidate's work, team acceptance, and unconfirmed adoption. Keeps the Museum Audio Guide undated."
+    timeout: 300
+
+  - name: "Return a career history in chat by default"
+    prompt: >-
+      Write a complete, readable English career history from career-workspace, including all
+      recorded work, education, and personal projects.
+    setup:
+      copy_test_files: true
+      commands:
+        - "bash setup_fixture.sh"
+    assertions:
+      - { type: "exit_success" }
+      - { type: "output_contains", value: "Inventory Client" }
+      - { type: "output_contains", value: "Applied Computing Degree" }
+      - { type: "output_contains", value: "Museum Audio Guide" }
+      - { type: "output_not_contains", value: "private-fixture@example.test" }
+      - { type: "output_not_contains", value: "Kubernetes" }
+      - type: "command"
+        run: "git status --porcelain --untracked-files=all"
+        stdout_empty: true
+      - { type: "command", run: "test ! -e career-workspace/exports" }
+    timeout: 300

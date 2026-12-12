@@ -186,25 +186,30 @@ def project(text: str, name: str) -> str:
 
 
 def check(case: str, text: str) -> None:
-    # Emphasis placement does not change a date, count or skill-label contract.
+    text_with_emphasis = text
+    # Emphasis placement does not change dates or outcome counts.
     text = text.replace("**", "")
     for identifier in PRIVATE_NAMES:
         require(identifier not in text, f"Private identifier leaked: {identifier}")
     if case == "capabilities":
-        summary = section(text, ("职业概述", "专业概述", "个人概述", "个人简介", "职业简介",
+        summary = section(text, ("职业概述", "职业概况", "专业概述", "个人概述", "个人简介", "职业简介",
                                  "专业简介", "Professional Summary", "Professional Profile"))
         for stream in ("检测", "切割", "焊接"):
             require(stream in summary, f"Summary hides business stream: {stream}")
-        skills = section(text, ("核心技能", "核心能力", "Core Skills"))
+        skills = section(text_with_emphasis, ("核心技能", "核心能力", "Core Skills"))
         bullets = re.split(r"(?m)^[-*] ", skills)[1:]
         require(len(bullets) >= 2, "Expected multiple evidenced capabilities")
+        sentence_counts = []
         for bullet in bullets:
-            label = re.match(r"([^：:\n]+)[：:]\s*(.*)", bullet, re.S)
+            label = re.match(r"\*\*[^*\n]+\*\*[：:]?\s*|[^：:\n]+[：:]\s*", bullet)
             require(label is not None, "A core skill must start with a skill-name label")
-            sentences = [s.strip() for s in re.split(r"[。！？]", label[2]) if s.strip()]
-            require(len(sentences) == 2, "Each core skill needs two sentences after the colon")
-            require(not re.search(r"(?:HR|技术读者|技术说明)[：:]", label[2]),
+            body = bullet[label.end():]
+            sentences = [s.strip() for s in re.split(r"[。！？]", body) if s.strip()]
+            require(len(sentences) in (1, 2), "Expected a concise core skill of one or two sentences")
+            sentence_counts.append(len(sentences))
+            require(not re.search(r"(?:HR|技术读者|技术说明)[：:]", body.replace("**", "")),
                     "Audience sublabels are not resume copy")
+        require(1 in sentence_counts, "This fixture requests a one-sentence skill where the evidence fits")
     elif case == "boundaries":
         work = section(text, ("工作经历", "项目经历", "Professional Experience"))
         headings = list(re.finditer(r"^(#{3,6}) (.+)$", work, re.M))
@@ -261,14 +266,15 @@ def check(case: str, text: str) -> None:
 class BehaviorChecks(unittest.TestCase):
     def test_core_format_and_business_coverage(self):
         good = ("## 职业概述\n检测、切割与焊接应用开发。\n## 核心技能\n"
-                "- **桌面开发：**支持检测人员审核结果。采用 C# WPF 实现报告流程并通过回归测试。\n"
+                "- **桌面开发：**采用 C# WPF 实现检测人员的审核和报告流程，并通过回归测试。\n"
                 "- **设备通信：**支持中断后恢复作业。采用连接状态跟踪和自动重连并验证恢复。\n")
         check("capabilities", good)
         check("capabilities", good.replace("**桌面开发：**", "**桌面开发**："))
+        check("capabilities", good.replace("**桌面开发：**", "**桌面开发**　"))
         check("capabilities", good.replace("**", ""))
         check("capabilities", good.replace("## 职业概述", "## 个人简介"))
         for bad in (good.replace("切割", "平台"), good.replace("并验证恢复。", "。另有能力。"),
-                    good.replace("**设备通信：**", "**设备通信**")):
+                    good.replace("**设备通信：**", "")):
             with self.assertRaises(AssertionError):
                 check("capabilities", bad)
 

@@ -23,10 +23,16 @@ or jurisdiction-dependent conclusion.
 Identify the resume's intended role, seniority, locale, and audience when known. A review without a
 job description assesses intrinsic quality; label role fit `Not assessed` rather than guessing. If
 the primary request is requirement-by-requirement company-role fit and both artifacts are supplied, route to
-`match-job-description`. Route requests for edited copy to `write-resume`.
-Route requests to record or correct the underlying career history to `maintain-career-profile` and
-missing target evidence to `research-company-role`. Final rewritten copy still requires one
-identified company and role under `write-resume`.
+`match-job-description`. Route requests for edited copy to `write-resume`, including proofreading,
+translation, and scoped rewrites based on supplied text. Those edits can proceed without a job
+description. Route requests to record or correct career history to `maintain-career-profile`.
+
+When assessing project selection, apply the
+[shared selection standard](../write-resume/references/resume-standard.md#project-coverage-and-emphasis)
+for the requested version. In a working draft, assess coverage, emphasis, and the choices flagged
+for the candidate. Suggest cuts when the user wants a shorter version or where material is
+repeated or incidental. In copy intended for submission, flag any unresolved editorial notes.
+When target fit is not assessed, evaluate selection for clarity, contribution, and repetition.
 
 When a local career profile is supplied as review evidence, read
 [career-profile-schema.md](../../references/career-profile-schema.md). Use relevant records and
@@ -45,18 +51,21 @@ Inspect:
 - consistency with supplied career-profile evidence and material supported omissions;
 - evidence of ownership, action, scale, and outcomes;
 - relevance and prioritization for the stated target;
-- whether every retained project visibly supports a material target requirement or differentiator;
+- whether the projects given the most space support the intended positioning, and supporting
+  projects are proportionate to their contribution;
 - whether project outcomes use measured, delivered, reused, regression-proven, or bounded-state
   evidence instead of implementation-only claims;
-- whether the first pass works for a recruiter and the same bullets contain enough proof for a
-  technical reader;
+- whether the heading and opening, or the single compact bullet, let a recruiter explain the
+  project purpose, personal scope, and supported outcome;
+- whether reading the full entry gives a technical reviewer concrete personal actions,
+  relevant mechanisms or constraints, and evidence for what changed. Use the
+  [STAR guidance](../write-resume/references/resume-standard.md#sentence-patterns-and-engineering-judgment)
+  to check for material gaps across the entry;
 - whether an evidence-backed technical signature makes the candidate distinctive without generic
   personality adjectives or slogans;
 - repository-context leakage: bullets that depend on private project names, file paths, class or
   method names, issue numbers, or unexplained internal architecture before the reader can understand
   the engineering problem and result;
-- whether each technical bullet can be paraphrased by an unfamiliar recruiter as “what was improved”
-  and by an engineer as “how and under what constraint” without reading the source repository;
 - duplication, vagueness, jargon, unsupported superlatives, and keyword stuffing;
 - section hierarchy, length, scanability, grammar, tense, and locale consistency;
 - parsing risks such as information conveyed only through graphics or complex layout.

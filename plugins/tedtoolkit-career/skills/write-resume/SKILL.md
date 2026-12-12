@@ -1,45 +1,62 @@
 ---
 name: write-resume
 description: >-
-  Create or revise final resume copy in Markdown for one identified role at one identified company.
-  Use when the requested deliverable is a new, tailored, shortened, translated, or restructured
-  targeted resume backed by candidate evidence and attributable company-role requirements. Do not
-  use for general or role-only resumes, target research, profile maintenance, feedback-only review,
-  comparison without rewritten copy, or interview preparation. Produces Markdown, not PDF or DOCX.
+  Write a targeted Markdown resume for an identified company and role. Use for review drafts
+  with editorial notes, submission-ready resumes, and revisions to supplied resume text.
+  Source-preserving edits can use the supplied text without a job description. For an untargeted
+  history of all recorded experience, use export-career-history. For feedback without edits, use
+  review-resume.
 ---
 
 # Write Resume
 
-Create a resume that covers the candidate's supported capabilities and projects, makes target fit
-clear, and keeps every claim defensible. Read
-[career-integrity.md](../../references/career-integrity.md) and
-[resume-standard.md](references/resume-standard.md). When a workspace or target dossier is supplied,
-also read [career-profile-schema.md](../../references/career-profile-schema.md) and
-[target-research-schema.md](../../references/target-research-schema.md). Use
-[resume-template.md](assets/resume-template.md) as a flexible starting point.
+Read [career-integrity.md](../../references/career-integrity.md) for evidence and write
+authorization. Choose the workflow based on the requested change.
 
-This skill solely owns final resume copy. Emit no career-profile update, `# Resume Review`,
+This skill owns resume drafts, resume copy, and editorial notes attached to its drafts.
+Emit no career-profile update, `# Resume Review`,
 `# Job Match` or `# Interview Preparation` unless the user separately requested
 that deliverable; apply the shared conversation, file, and legal-source gates exactly once.
 
-## Establish the assignment
+## Edit supplied resume text
 
-Choose `Create` or `Revise`. Require one identified company, one identified role, attributable
-material requirements, and supported candidate evidence before producing final copy. A canonical
-`role.md` or equivalent sourced dossier satisfies the target side. A generic resume request, role
-title alone, unattributed requirements, or company facts without one role does not. In those cases,
-state `Cannot write final resume: company-role target missing`, request or route to
-`research-company-role`, and emit no resume artifact. Do not create a generic fallback.
+Use this workflow for proofreading or translating an existing resume and for shortening,
+clarifying, or rewriting a specified part. Work from the supplied text and any evidence supplied
+for the edit. Preserve the requested scope, factual meaning, ownership, dates, and strength of
+claims. Preserve the existing structure and selection of experience unless the requested edit
+requires a change. Return the edited text directly for a conversational request. Create or
+overwrite a file only with the exact authorization required by the shared rules.
+If the user wants editorial notes attached to the supplied copy, use the draft annotation format
+within the requested scope.
+
+A source-preserving edit needs no employer, role, evidence matrix, or strategy approval. When the
+user also asks for tailoring to an employer's requirements, apply the target gate below to that
+part. Use the targeted workflow for a new resume or for rewriting an entire resume around a new
+positioning or target, even when existing copy is available.
+
+## Establish the targeted assignment
+
+Default to a working draft for the candidate to review. Produce submission-ready copy when
+explicitly requested. For strategy-only requests, return only the strategy.
+
+Require one identified company, one identified role, attributable material requirements, and
+supported candidate evidence before writing a targeted draft or final resume. A canonical
+`role.md` or equivalent sourced dossier satisfies the target side. When the company-role target
+is missing, identify the missing information or route to `research-company-role` and stop.
+For explicitly requested final copy, state `Cannot write final resume: company-role target missing`.
+
+Read [resume-standard.md](references/resume-standard.md) and use
+[resume-template.md](assets/resume-template.md) as a flexible starting point. When a career
+workspace or target dossier is supplied, read the relevant
+[career-profile schema](../../references/career-profile-schema.md) or
+[target-research schema](../../references/target-research-schema.md).
 
 After that gate, identify seniority, audience, locale, language, and desired detail from the supplied
 context. For a technical role, plan explicitly for both the recruiter or hiring-manager scan and the
 technical reader's evidence check.
 
-Choose the page budget from the amount of supported material needed for complete coverage, not from
-years of experience alone. Two pages is a recommendation, not a limit: use one page when everything
-fits clearly, or more than two when supported capabilities and projects need the space. Never pad
-weak evidence to reach a page count or compress or omit supported evidence merely to fit a page
-target.
+Choose the page budget after selecting evidence for the requested version. Follow the
+[length guidance](references/resume-standard.md#length-and-coverage).
 
 Ask one focused question only when the answer would materially change positioning or make the
 requested copy unsafe to produce under the shared integrity rules. Route career-history recording
@@ -50,19 +67,22 @@ interview preparation to `prepare-for-interview`. Interviewer planning belongs t
 
 ## Build an evidence ledger
 
-Read all supplied sources and build the claim ledger defined by `career-integrity.md`. When a local
-career profile is supplied, read
-[career-profile-schema.md](../../references/career-profile-schema.md), then use its relevant work and
-education records plus any inline provenance needed to resolve uncertainty. Read optional private
-contact and portrait-path data only when the requested resume needs it and the user authorized that
-source. Track source,
-provenance/support class, role, dates, contribution ownership, context, constraints, deliverable or
+Read the relevant supplied evidence and build an internal claim ledger under
+`career-integrity.md`. When a local career profile is supplied, use the relevant canonical work,
+education, and personal records and any inline provenance needed to resolve uncertainty. Use a
+supplied career-history export to browse the candidate's experience, and verify claims against the owning
+records when available. Read optional private contact and portrait-path data only when the
+requested resume needs it and the user authorized that source. Track source, provenance/support
+class, role, dates, contribution ownership, context, constraints, deliverable or
 current state, observable result, metric, target relevance, and the material requirement or
-positioning theme the evidence supports. Always perform the `match-job-description` evidence mapping
-internally before final writing. Reuse an existing current canonical `match.md` when it covers the
-exact candidate evidence and target; otherwise build the same matrix without emitting a separate
-`# Job Match` artifact unless requested. Never treat target-company facts or role requirements as
-candidate accomplishments.
+positioning theme the evidence supports. Before drafting, separate screening requirements, primary
+responsibilities, and preferred qualifications. Read technologies in the context of the work the
+employer needs, and map each material requirement to the strongest credible project evidence.
+Prefer direct, concrete evidence and mark adjacent experience or missing proof in the internal
+comparison. Describe transferable experience at its actual scope in the resume. Reuse an existing
+current canonical `match.md` when it covers the exact candidate evidence and target. Otherwise
+build the matrix internally. Produce a separate `# Job Match` artifact only when requested. Never
+treat target-company facts or role requirements as candidate accomplishments.
 
 Use business-facing names for employer and client projects. Do not append private repository names,
 namespaces, paths or internal code names to project titles, or repeat them in skill summaries and
@@ -72,22 +92,12 @@ material; explain the work independently of the name.
 
 ## Evaluate project evidence
 
-Apply the shared project-and-outcome claim rules. Inventory all supported evidence before deciding
-order and emphasis, then distinguish actual products/projects from their repositories, modules,
-packages, versions, integration adapters, tests and supporting tools. A record or repository is an
-evidence unit, not automatically a resume project. Build a project-to-component map using the actual
-business goal, product ownership, users, deliverable and dependency relationships.
-
-Cover the supported projects and capabilities, including strengths the current role does not
-request, through coherent project or project-family entries. Consolidate modules and repositories
-of the same product/initiative into one account. Present a maintained library/package ecosystem as
-a project family with its strongest outcomes and a few capability themes, not one resume project
-per package. Retain identifiable stages, distinct responsibilities and their own verification or
-delivery state inside the grouped account. Related but separate products may share a clearly named
-family heading; never imply that shared code, technology, employer or customer makes them one
-accepted delivery. Give target-relevant work more prominence and detail. Remove unsupported or
-genuinely repeated claims without erasing a distinct contribution or inventing future employer need.
-Follow the [project-boundary rules](references/resume-standard.md#project-coverage-and-emphasis).
+Apply the shared project-and-outcome claim rules and the
+[project selection and grouping standard](references/resume-standard.md#project-coverage-and-emphasis).
+Inventory the supported evidence and map components to actual initiatives. Carry forward
+substantive projects, personal contributions, and outcomes across the candidate's experience.
+Tailor wording, ordering, and emphasis to the role. Keep valuable secondary facts in compact
+entries and leave meaningful cut or emphasis decisions for the candidate in a working draft.
 
 For each covered project, use the strongest supported outcome, delivered capability, reuse signal,
 verified defect removal, release or migration state, test/acceptance result, or bounded current
@@ -119,28 +129,25 @@ the next line; keep chronological information out of project prose and bullets.
 Before writing the complete resume, build this strategy:
 
 1. target positioning and audience;
-2. section order and a page budget that allows complete supported coverage, whether one, two, or
-   more pages;
-3. requirement-to-project mapping and a coverage map for every supported capability
-   and project, including those beyond the current requirements;
+2. section order and a page budget for the requested version;
+3. requirement-to-project mapping and a selection plan for projects and capabilities, including
+   distinctive strengths beyond the posting;
 4. recruiter-scan message and technical-reader proof;
 5. evidence-backed technical signature or working style to surface;
 6. content to merge or de-emphasize, and unsupported or repeated claims to remove;
 7. outcome gaps, material fact gaps, or contradictions; and
 8. one sample rewrite when tone is subjective.
 
-For a planning-only request or when final-copy authority is absent, present it as `# Resume Strategy`
-and wait. When the user directly requests exact final conversational copy or an authorized file,
-apply the strategy internally and emit only the requested resume deliverable; do not add a competing
-strategy artifact or another gate. Strategy approval covers listed selection and omissions, but
-never authorizes a claim that fails the shared integrity rules.
+For a planning-only request, present it as `# Resume Strategy`. When the user requests resume
+copy, apply the strategy internally and deliver the requested draft or submission-ready version.
+Apply the shared write authorization at the destination. Keep unsupported claims out of both versions.
 
 ## Write
 
-Make the strongest relevant evidence visible in the first third. Prefer reverse chronology. Tailor
-the wording, emphasis, order, and space allocated to each item so a recruiter can quickly find the
-evidence they seek. Tailoring does not remove supported capabilities or projects because the role
-does not mention them.
+Make the strongest relevant evidence visible in the first third. Keep employment in reverse
+chronology and lead each employment entry with its strongest relevant project. Place a screening
+credential early when the role depends on it. Give supporting breadth less space than the strongest
+evidence.
 
 - Keep the summary to two to four evidence-led lines. Lead with one clear professional identity,
   then cover the supported relevant experience span, principal direction, core stack and where it
@@ -151,32 +158,22 @@ does not mention them.
   compact view of that remit when compressing: broad terms such as “industrial software,” “3D data,”
   or “platform development” must not hide a substantial business application. This is a coverage
   check, not a requirement to list every project or give every stream equal prominence.
-- Structure each core-skills item as **Skill name:** followed by two sentences. Keep the label a
-  concise, recognizable capability such as desktop development, native integration, or testing.
-  The first sentence explains the supported business or company value in plain language for HR;
-  the second gives the concrete personal capability, technical methods and project evidence for
-  technical readers. Keep the value statement after the colon, not in the skill label, and do not
-  add separate “HR” or “technical” sublabels. Follow the
+- Use a concise capability label and connect it to its use and concrete technical evidence.
+  Use one sentence when both are clear together. Use two when a plain-language value sentence
+  followed by personal methods and evidence reads more clearly. Follow the
   [core-skills rules](references/resume-standard.md#core-skills-and-practical-breadth).
-  Cover every supported capability, including distinctive strengths beyond the posting, while ordering
-  groups and allocating detail by target relevance.
 - Express personal capabilities through demonstrated engineering practice—such as diagnosis,
   design, integration, delivery, or technical ownership—not unsupported traits or self-ratings.
-- Write bullets as action plus object or constraint plus outcome, deliverable, or current state.
-- Write every project-experience bullet with the concise reasoning used in system-architecture
-  project papers: the actual problem, goal or constraint; the personal design/action and technical
-  approach; then a supported result, verification or current state. Use the
-  [sentence patterns](references/resume-standard.md#sentence-patterns-and-engineering-judgment)
-  naturally and vary the wording. Show selection rationale or trade-offs only when evidenced;
-  keep the real role, ownership and delivery stage rather than adopting an architect title or
-  inventing a decision merely to complete the sentence.
-- Translate repository evidence into reader-facing engineering language before drafting each bullet:
-  `system or user problem + personal action + relevant technical method + supported result`.
-  The project name may provide context, but the bullet must remain understandable when the reader
-  has never seen the repository.
-- Layer technical bullets for two readers: make the first clause legible to a recruiter, then add
-  enough implementation detail, constraint, or failure mode for a technical reader to validate the
-  claim. Do not split the resume into separate recruiter and engineer sections.
+- Open each detailed project after its heading and date range with one plain-language sentence.
+  Convey what the system or work was for, what the candidate owned, and the strongest supported
+  result or current state. For compact projects, combine this opening and the proof in one bullet.
+- Follow a detailed opening with technical bullets that show the candidate's concrete actions,
+  relevant mechanisms, constraints, decisions, and verification. Use one main contribution per
+  bullet and keep the technical detail tied to what it achieved or established. Follow the
+  [two-pass reading order](references/resume-standard.md#dual-audience-reading-order).
+- Use [STAR](references/resume-standard.md#sentence-patterns-and-engineering-judgment) across
+  the project entry to connect the situation, personal task, action, and evidenced result.
+  Write those facts into the opening and bullets as natural resume prose.
 - When the source and target industries differ, translate source-industry nouns and local workflow
   names upward into widely recognizable system capabilities, business problems, technical
   boundaries, or delivery responsibilities. Lead with the transferable meaning and retain the
@@ -187,60 +184,67 @@ does not mention them.
   exceptional capabilities or recurring engineering patterns such as root-cause repair,
   contract-first design, difficult integration boundaries, or reusable tooling. Express personality through demonstrated choices and working style, not
   unsupported adjectives, hobbies, slogans, or self-ratings.
-- Cover every supported project and capability at the appropriate boundary. Give each actual
-  product/initiative one coherent account, combining its repositories, components and versions;
-  group an ecosystem under a project-family heading. State distinct contributions and their
-  strongest supported result or state without duplicating the same delivery as multiple projects.
-  Use compact descriptions for other work rather than dropping it solely for lower target relevance.
+- Give each selected product or initiative one coherent account. State distinct contributions
+  and their strongest supported result or state without duplicating the same delivery as
+  multiple projects.
 - Use repeated **Responsibilities and implementation** / **Outcome or current state** labels only
   when they make several named projects easier to scan; compact achievement bullets are also valid.
 - Remove filler, self-praise, repetition, and detail that belongs in an interview.
 
-Apply an outsider-comprehension gate to every project bullet:
+Check each project in two passes:
 
-1. Can a recruiter identify what capability, defect, risk, or delivery problem was addressed?
-2. Can a technical reader identify the relevant platform, mechanism, constraint, or trade-off?
-3. Can both readers identify what changed as a result?
-4. When industries differ, can a target-industry reader understand the transferable meaning without
-   knowing the source industry's internal terminology?
+1. Read only the heading and opening, or the single compact bullet. Can a recruiter explain the
+   work's purpose, the candidate's contribution, and the outcome or current state?
+2. Read the full entry. Can a technical reader identify how the candidate did the work, the
+   material constraints, and what the tests, delivery, or other evidence actually establish?
 
-If any answer depends on knowing the repository, rewrite the bullet. Replace private symbols with
-their engineering meaning—for example, “strongly typed entity identifiers” rather than `Id<T>`,
-“compile-time validation and code generation for domain values” rather than a private analyzer
-class, or “composable geometry-processing pipeline” rather than internal interface names. Retain a
-specific symbol only when it is a standard/public technology or adds material proof after the plain
-language meaning is already clear.
+If readers need repository knowledge or source-industry shorthand, translate it using the
+[repository evidence guidance](references/resume-standard.md#repository-evidence-translation).
+Keep public technical terms where they substantiate the work.
 
-Do not put audit commentary into the resume. Express ownership positively and narrowly (“implemented
-the point-cloud import and report-generation path”) instead of defensively explaining what the
-candidate did not own. Keep exclusions and provenance notes in the ledger or delivery summary.
+Express ownership precisely with the candidate's action and scope (“implemented the point-cloud
+import and report-generation path”). Keep audit commentary and provenance details out of resume prose.
+
+## Annotate the working draft
+
+Mark the draft `Working draft for review` or its locale equivalent below the candidate's name.
+Put short Markdown blockquotes labeled
+`Editor note` or its locale equivalent immediately after the affected bullet or section. Add them
+where a choice would materially change the resume, such as:
+
+- **Emphasis or length:** explain the trade-off and identify the specific bullet or detail that
+  could be shortened, moved, or kept.
+- **Wording:** give a usable alternative when both are supported, such as a more accessible
+  statement and a more technical one.
+- **Evidence to confirm:** state the missing fact or ownership boundary and the claim it would
+  enable. Keep the current copy within the evidence and leave the decision to the candidate.
+
+Use only notes that help the candidate make a decision. Keep the proposed resume text readable
+when the notes are removed. When turning a draft into submission-ready copy, apply any decisions
+the user supplied and remove the draft marker and editorial notes.
 
 ## Format
 
 Return a single-column Markdown resume with one `#` name heading, compact contact links, semantic
-`##`/`###` headings, simple bullets, consistent dates, and reverse chronology. Do not use tables,
+`##`/`###` headings, simple bullets, and consistent dates. Do not use tables,
 columns, images, icons, emoji, badges, progress bars, raw HTML, or decorative separators. Do not
 create PDF or DOCX in this skill.
-
-Use two pages as a recommended starting point, not a hard limit. Use one page when all supported
-capabilities and projects remain clear without over-compression; use three or more when
-complete, readable coverage needs the space. Do not infer the page count from tenure or seniority
-alone.
 
 ## Verify and deliver
 
 Apply the summary remit check and the core-skills value check in
 [resume-standard.md](references/resume-standard.md#core-skills-and-practical-breadth) before delivery.
-Check skill labels separately from their prose: labels name capabilities; the first sentence after
-the colon states supported value; the second provides technical capability and evidence. Rewrite
-a value sentence that only names an artifact or engineering task around its supported use.
+Check that skill labels name capabilities. Check that each bullet connects the supported use to
+technical evidence and that the associated project supports the claim.
 
 Check every final claim against the shared integrity ledger, then verify links, tense, language,
 target terminology, duplication, and unsupported skills. Confirm that HR can understand the value
 in each core-skill item before its technical detail, and that a technical reader can identify the
-method and supported application or result behind the claim. Cross-check the resume against the evidence
-inventory to confirm that every supported capability and actual project is covered, with
-target-relevant items receiving greater prominence and detail. Check the project-to-component map:
+method and supported application or result behind the claim. Cross-check the resume against the
+selection plan. Verify that core role evidence, differentiators, and useful career context are
+easy to find. Compare the draft with the evidence inventory and restore material facts excluded
+solely because they are secondary to the role. For a requested condensed version, check that cuts
+leave the strongest evidence and necessary context easy to find. Check the project-to-component map:
 a repository, package, adapter, test harness or version must not become a separate project merely
 because it has its own record; shared technology or customer must not collapse distinct products
 into one delivery. Check public registry counts for verified ownership, deduplicated IDs, dated
@@ -250,20 +254,15 @@ boundary. For a consolidated entry, verify that the range belongs to that initia
 labeled project family, not a fictional uninterrupted lifecycle; retain separate ranges for distinct
 compact projects. Dated statistical measurement context is permitted beside its metric and must not
 be mistaken for a project milestone. Check that each work-project entry has both boundaries at the supported precision,
-with the basis labeled when it is a participation or record interval. Check that titles and prose
-contain no private repository identifiers, and that each project bullet connects its purpose,
-personal action and supported outcome/state. Confirm that only the range appears near its name and that the body
-contains no chronological time information; report unresolved dates outside the resume. Confirm
-that project results and current states are supported where stated, the first third works
-for a recruiter scan, and the technical detail is sufficient without becoming implementation
-transcript. Also confirm that no bullet requires familiarity with a private repository, internal
-class hierarchy, commit history, or source-industry vocabulary to understand its problem, action,
-technology, and result, and that cross-industry translation does not imply unsupported target-domain
-experience.
+with the basis labeled when it is a participation or record interval. Place the range once beside
+the project name or on the next line. Report unresolved dates in a draft note or after clean copy.
+Apply the two-pass project check and verify that the STAR facts are traceable to the evidence.
+Check project descriptions for private identifiers and any unsupported change to ownership,
+delivery state, or domain experience.
 
-Deliver rendered Markdown or a `.md` file when requested. Inside a selected career workspace, the
-canonical destination is `applications/<company-id>/<role-id>/resume.md`; writing it requires exact
-destination authorization and never modifies `role.md`, `match.md`, or candidate facts. Keep the
-resume artifact limited to final resume copy. Put unresolved fact questions and the revision summary after the artifact in the
-conversational response, or in a separately approved companion file, so notes cannot be submitted as
-resume content.
+Deliver rendered Markdown or the authorized `.md` file. In a selected career workspace, recommend
+`applications/<company-id>/<role-id>/resume-draft.md` for the working draft and
+`applications/<company-id>/<role-id>/resume.md` for submission-ready copy. Write only the
+authorized destination. In a draft, deliver the inline notes in the same artifact. Keep the
+submission-ready artifact limited to resume copy and put any remaining questions after it in
+the conversation.

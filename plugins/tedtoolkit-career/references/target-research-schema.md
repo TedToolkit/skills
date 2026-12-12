@@ -14,14 +14,18 @@ merge similarly named organizations or roles without evidence that they are the 
 └── applications/<company-id>/<role-id>/
     ├── role.md
     ├── match.md
+    ├── resume-draft.md
     ├── resume.md
     └── interview-preparation.md
 ```
 
 `company.md` owns current external facts about one company. `role.md` owns requirements attributable
-to one identified role at that company. `match.md`, `resume.md`, and
+to one identified role at that company. `match.md`, `resume-draft.md`, `resume.md`, and
 `interview-preparation.md` are derived for exactly that company-role target and never become
 candidate-profile or company-source facts.
+
+`resume-draft.md` holds the working copy for the candidate and can contain editorial notes.
+`resume.md` holds the submission-ready copy.
 
 ## Research record format
 
@@ -145,7 +149,7 @@ Inspect an existing record before updating it. Preserve still-relevant prior sou
 contradictions; replace or mark stale facts only when newer evidence supports the change. Never
 silently change company or role identity. Research writes only the exact authorized record.
 
-Before matching or final resume writing, require a `role.md` or equivalent supplied dossier that
+Before matching or writing a targeted resume, require a `role.md` or equivalent supplied dossier that
 identifies both company and role and makes its material requirements attributable to that target.
 If the information is stale or ambiguous, refresh or clarify it before treating it as current. A
 generic occupation description, role title alone, unattributed requirement list, or company facts

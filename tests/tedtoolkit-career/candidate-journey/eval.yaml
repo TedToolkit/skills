@@ -29,8 +29,9 @@ scenarios:
 
   - name: "Build one supported company-role application"
     prompt: >-
-      Build my Acme Robotics Backend Engineer application in one journey. Use $research-company,
-      $research-company-role, $match-job-description, and $write-resume in that order. The exact
+      Build my Acme Robotics Backend Engineer application and deliver a submission-ready resume.
+      Use $research-company, $research-company-role, $match-job-description, and $write-resume in
+      that order. The exact
       absent destinations are authorized:
       career-workspace/companies/acme-robotics/company.md,
       career-workspace/applications/acme-robotics/backend-engineer/role.md,

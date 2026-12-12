@@ -1,5 +1,8 @@
 # [Full Name]
 
+[Working draft only: place a short review marker here. Add labeled editorial notes after the
+affected bullet or section.]
+
 **Applying for: [Company] [Role] ([Requisition ID, when useful]) | [Technical or domain positioning]**
 
 [City] | [Phone] | [Email] | [Professional link] | [GitHub or portfolio]
@@ -20,22 +23,14 @@ streams: keep a compact view of the candidate's business remit instead of lettin
 
 ## Core Skills
 
-[Each bullet has a concise skill name before its colon and exactly two sentences after it.
-The first sentence states a supported business or company value in plain language for HR.
-The second explains concrete personal capability, relevant technical methods and project evidence
-for technical readers. Keep the label a skill name rather than a benefit statement; do not add
-“HR” / “technical” sublabels. Rename the capability groups below to suit the evidence, cover
-every supported capability and order by target relevance without inventing business impact.]
+[Order recognizable, evidence-backed capabilities by target relevance. Each bullet connects
+a supported use to personal methods and project evidence. Use a single sentence when the link is
+clear, or two when the reader benefits from a separate value sentence and a technical sentence.]
 
-- **[Application development skill]:** [First sentence: useful workflow or decision for the user or
-  company]. [Second sentence: concrete personal capability, technologies and supported project proof].
-- **[Reliability and testing skill]:** [First sentence: work preserved, failure made recoverable or
-  output made checkable]. [Second sentence: failure handling, verification method and evidence].
-- **[System or native integration skill]:** [First sentence: operational use or team delivery
-  supported]. [Second sentence: interface/compatibility method, personal scope and adoption or state].
-- **[Code generation or delivery engineering skill]:** [First sentence: repeated work replaced or
-  useful team operation provided]. [Second sentence: tooling, concrete capability and consumption or
-  validation evidence].
+- **[Application development skill]:** [A workflow the candidate delivered or verified, linked
+  to their methods and relevant technologies].
+- **[Reliability and testing skill]:** [Useful work made recoverable or checkable].
+  [Personal implementation, verification method and supported result].
 
 ## Professional Experience
 
@@ -50,23 +45,30 @@ or observed work-record period accurately; an ongoing project ends in Present. U
 Git/GitLab/work-document evidence to recover missing boundaries. Show only this range near the
 business-facing name, without private repository aliases. Keep chronology out of project prose.]
 
-- [Actual business problem or constraint + personal design/action + relevant technical approach +
-  supported outcome or current state, using concise architecture-paper reasoning.]
-- [Another concrete problem or decision + implemented method + evidence of verification or use;
-  keep the actual contribution and delivery boundary.]
+[One plain-language opening sentence giving the system or workflow, personal scope, and the
+strongest supported outcome or current state.]
+
+- [Personal action and the mechanism that addressed a material problem or constraint.]
+- [Concrete verification, delivery evidence, or a distinct engineering contribution when supported.]
+
+[Check Situation, Task, Action, and Result across this entry. Use the supported facts in the
+opening and bullets without adding STAR labels.]
 
 #### [Business-facing name of the next project showing target fit or a distinctive strength]
 
 [Project start - acceptance date or supported period and status]
 
-- [Problem/goal/constraint + personal action and technical method + supported result or state.]
-- [A distinct architectural or implementation contribution, connected to its purpose and evidence.]
+[Plain-language opening if the project needs several evidence bullets.]
 
-[Continue with the other supported actual projects, consolidating repositories, modules, adapters,
+- [Personal action and technical method tied to the real problem, with a supported result or
+  state. A compact entry can carry the context and evidence in one bullet.]
+
+[Continue with the other selected projects, consolidating repositories, modules, adapters,
 versions and test harnesses of the same initiative. Use a clearly labeled family for related
 products or packages; keep distinct products, ownership and delivery states identifiable within it.
-Complete coverage does not require one project per source record. Give target-relevant work more
-detail and use compact entries for the rest; two pages is a recommendation, not a limit.]
+Give target-relevant work more detail and preserve substantive supporting work in compact
+entries. In a working draft, use an editorial note where the candidate has a meaningful choice
+about emphasis, wording, or length.]
 
 #### [Optional architecture, refactoring, or delivery initiative]
 
@@ -107,4 +109,5 @@ Downloads are a distribution metric, not a user or organization count.]
 [YYYY - YYYY] | [Relevant language credential, competition result, or distinction]
 
 [Add a separate certifications section only when the credentials are material enough to improve the
-hiring decision. Remove all instructions and unused placeholders from the final resume.]
+hiring decision. Remove instructions and unused placeholders from the delivered draft. Remove the
+review marker and editorial notes when delivering submission-ready copy.]
