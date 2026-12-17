@@ -18,10 +18,12 @@ Revisit consequential pause intents using the shared
 voice and visible state give the learner usable time to predict, compare, or inspect. Mark a short
 gap for measured production editing without revising script punctuation to create the pause.
 If `build-tutorial` returns a measured pause map for editing room, use the paced audio asset and
-its cumulative offsets as the timing source for the final storyboard. Preserve the original Fish
-WAV, verify that each added silence falls at a speech boundary, and retime affected shots and beats
-before recording `storyboard-final` again. Do not change the approved spoken words just to make the
-timestamps fit.
+its cumulative offsets as the timing source for the final storyboard. When `build-tutorial` splits
+`A1` narration to insert breathing pauses or silent section-title bumpers, update `storyboard.md`
+to those paced timeline ranges (recording silent bumpers as explicit shots/beats) while leaving
+`narration.txt` and original `narration.wav` untouched. Preserve the original Fish WAV, verify that
+each added silence falls at a speech boundary, and retime affected shots and beats before recording
+`storyboard-final` again. Do not change the approved spoken words just to make the timestamps fit.
 
 Replace provisional timing notes with the actual audio range and spoken cue for every shot. Write
 each range in `HH:MM:SS.mmm --> HH:MM:SS.mmm` form. Keep the ranges ordered and non-overlapping, and

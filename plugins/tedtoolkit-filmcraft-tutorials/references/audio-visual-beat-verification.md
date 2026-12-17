@@ -25,7 +25,10 @@ cell and escape literal pipes inside cells as `\|`. Every shot has ordered, gapl
 its range, including necessary holds. Start a beat at its verified spoken cue; split an extended
 passage when its target or teaching action changes. Do not spread cues evenly over a paragraph.
 Update these ranges after any inserted pause; a constant lead-in is the only offset accepted by
-the evidence helper.
+the evidence helper. When editing splits `A1` to insert mid-video pauses or silent section-title
+bumpers, record the final paced timeline ranges directly in `storyboard.md` (marking silent
+bumpers/holds as `reveal` or `hold` beats) rather than relying on a single constant
+`--offset-seconds`.
 
 Choose checks that could fail on a specific rendered interval:
 

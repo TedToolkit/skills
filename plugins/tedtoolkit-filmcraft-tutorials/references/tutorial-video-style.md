@@ -76,16 +76,16 @@ but must not duplicate lesson evidence.
 Choose the categories the project actually uses from this open inventory; add others when a new
 teaching or presentation need warrants them:
 
-- **Identity:** personal/series mark, title treatment, chapter or progress spine, opening and
-  closing treatment.
+- **Identity:** personal/series mark, title treatment, section title / chapter bumpers, chapter or
+  progress spine, opening and closing treatment.
 - **Reading:** type hierarchy, light/dark code blocks, labels, callouts, tables, charts, Z-axis
   surface depth, and burned-in subtitle treatment.
 - **Teaching:** objects and relationships, state changes, comparison, prediction, reveal, attention
   cues, and time to inspect a result.
 - **Evidence:** authentic IDE/terminal screen recordings, sourced excerpts, VectorCraft diagrams,
   conceptual illustrations, predictions, and their visible provenance or status.
-- **Motion:** entrances and exits, tracking, transformation, cuts, transitions, breathing pauses,
-  and continuity between scenes.
+- **Motion:** entrances and exits, tracking, transformation, cuts, transitions, breathing pauses and
+  section breathing pauses, and continuity between scenes.
 - **Media:** `.fcgt` motion graphics, VectorCraft vector diagrams, screen recordings, and static
   captures.
 

@@ -1,8 +1,9 @@
 # Intentional pauses in narrated lessons
 
-Design a pause around the learner's next action. A prediction, comparison, inspection, or result may
-need quiet time with a stable visual state. Not every question needs a hold. Decide whether the
-learner has something specific to examine or infer before the next spoken claim or reveal.
+Design a pause around the learner's next action or structural transition. In editing, intentional pauses serve two roles:
+
+- **Instructional holds:** quiet time with a stable visual state when a prediction, comparison, or result needs inspection before the next spoken claim or reveal. Not every question needs a hold.
+- **Section-transition breathing pauses:** pure editing-stage splits at major topic boundaries (typically 3–5 sections per video, never at every paragraph) that give the viewer a brief tail settle (~0.4–0.6s) and a silent breather (~1.2–2.2s) paired with a concise section title card previewing the next section.
 
 ## Before narration
 
@@ -35,9 +36,14 @@ actual timing. If it is short, identify the speech boundary and the visual hold 
 added pause useful. Judge the recorded timing with the visual state rather than inferring it from
 the script or a waveform threshold alone.
 
-`build-tutorial` adds any needed instructional silence during editing, at verified speech boundaries.
-Preserve the original Fish WAV. Record each addition's source time, duration, and teaching reason in
-a project-local pause map. Use the paced audio and cumulative offsets to update the final storyboard,
-all affected visual beats, captions, and composition duration before the formal render. Check the
-result at normal speed with captions visible. If the words or delivery need to change, revise the
-script through its approval path and regenerate narration instead of editing inside spoken words.
+`build-tutorial` adds any needed instructional silence or section breathing pauses during editing, at
+verified speech boundaries. Preserve the original Fish WAV unmodified: place it on `A1`, split
+(`razor` / clip split) only at verified inter-sentence silences, and shift downstream `A1` clips
+right to open clean gaps. Place section title bumpers on video tracks during section breathers
+(with optional restrained transition SFX on `A2` so longer gaps never feel frozen), and shift all
+downstream video beats and burned-in subtitles by the cumulative offsets. Record each pause's
+source time, duration, and teaching or section reason in a project-local pause map, and update the
+final `storyboard.md` timeline ranges, captions, and composition duration before the formal render.
+Check the result at normal speed with captions visible. If the words or delivery need to change,
+revise the script through its approval path and regenerate narration instead of editing inside
+spoken words.

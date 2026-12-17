@@ -88,17 +88,23 @@ human-editable timeline from the shared series or course `.fcproj` template:
    `lessons/<lesson-id>/filmcraft/<lesson-id>.fcproj` with the configured resolution, fps, and
    consistent track layout (for example: `V1` background or authentic IDE/terminal screen
    recordings, `V2` `.fcgt` graphic cards and code/terminal windows, `V3` callouts/highlights and
-   VectorCraft diagrams, dedicated burned-in subtitle graphics track, and `A1` narration audio).
-2. **Place `narration.wav` and intentional pauses:** Import `narration.wav` onto `A1` while
-   preserving the original Fish WAV unmodified. Use the storyboard's pause intents and the shared
-   [intentional pause guide](../../references/intentional-pauses.md) to leave clean breathing room
-   at verified speech boundaries where the learner needs time to predict, compare, or inspect. Do
-   not cut words, stretch speech, or insert silence mid-syllable.
+   VectorCraft diagrams, dedicated burned-in subtitle graphics track, `A1` narration audio, and
+   optional `A2` restrained transition SFX).
+2. **Place `narration.wav` and intentional pauses (non-destructive split):** Import `narration.wav`
+   onto `A1` while preserving the original Fish WAV unmodified. Use the storyboard's pause intents
+   and the shared [intentional pause guide](../../references/intentional-pauses.md) to split `A1`
+   (`timeline.razor` / clip split) at verified inter-sentence or paragraph silences and shift
+   downstream `A1` clips right to open clean gaps for instructional holds or section-transition
+   breathing pauses. At major section shifts (typically 3–5 sections per video, not every
+   paragraph), leave a brief tail settle (~0.4–0.6s) followed by a ~1.2–2.2s silent section-title
+   bumper `.fcgt` (with optional subtle `A2` transition SFX), and shift all downstream video beats
+   and subtitles to match the paced timeline. Do not cut words, stretch speech, or insert silence
+   mid-syllable.
 3. **Combine `.fcgt` templates, authentic screen recordings, and VectorCraft diagrams:**
-   - Apply shared `.fcgt` templates for recurring titles, concept flows, light-mode code blocks,
-     comparison cards, and summaries, setting each clip's exposed text/color/state properties from
-     `storyboard.md` and declared sources. Do not fork ad-hoc styling when a shared `.fcgt`
-     template already covers the role.
+   - Apply shared `.fcgt` templates for recurring titles, section-title bumpers (and optional subtle
+     running section pills), concept flows, light-mode code blocks, comparison cards, and summaries,
+     setting each clip's exposed text/color/state properties from `storyboard.md` and declared
+     sources. Do not fork ad-hoc styling when a shared `.fcgt` template already covers the role.
    - Place real IDE, terminal, debugger, or profiler screen recordings (such as JetBrains Rider
      Light) directly on the timeline for authentic operational demonstrations instead of faking
      complex software UI with graphics. Keep brightness and framing cohesive with the series visual

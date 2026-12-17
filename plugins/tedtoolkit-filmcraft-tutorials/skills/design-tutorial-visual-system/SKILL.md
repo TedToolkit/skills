@@ -84,13 +84,15 @@ Maintain the reusable FilmCraft kit once under `series-standards/filmcraft-kit/`
 declared path inside `series-standards/`):
 
 - **Motion graphics templates (`.fcgt`):** a compact family of reusable templates (such as opening
-  title card, concept/process card, code/terminal block, comparison/evidence card, screen-recording
+  title card, section title / chapter bumper card (plus optional subtle running section pill),
+  concept/process card, code/terminal block, comparison/evidence card, screen-recording
   callout/highlight, summary card, and burned-in subtitle graphic) with clearly documented editable
   properties (text, course accent color, state toggles, layout slots) so AI can populate them
   programmatically and humans can tweak them in the FilmCraft GUI.
 - **Series project template (`.fcproj`):** fixed canvas (`1920x1080 @ 30 fps` or the declared
   contract) and standardized track roles (`V1` background/recordings, `V2` cards/code, `V3`
-  callouts/VectorCraft diagrams, burned-in subtitle graphics track, `A1` narration).
+  callouts/VectorCraft diagrams, burned-in subtitle graphics track, `A1` narration, and optional
+  `A2` subtle transition/section SFX).
 - **Audio/export presets & fonts:** consistent loudness/export settings and any bundled font files
   with their source and redistribution license records in `fonts/`.
 - **Native-rendered specimens:** PNG frames (and a short MP4 motion specimen when motion carries
