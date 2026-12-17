@@ -25,6 +25,9 @@ specimens) with available verified lesson frames.
 Read the [course state contract](../../references/tutorial-course-state.md) and resolve the packaged
 [`validate-course.mjs`](../../scripts/validate-course.mjs) and
 [`record-course-stage.mjs`](../../scripts/record-course-stage.mjs) relative to this `SKILL.md`.
+Read [FilmCraft production craft](../../references/filmcraft-production-craft.md) for native
+keyframed motion, transition pacing, single-pass recording speed-ramping, frame-boundary alignment,
+live GUI/MCP synchronization, and headless export checks.
 Use the [visual and motion decisions](../../references/evidence-informed-guide/visual-and-motion.md)
 when deciding how visual evidence, attention cues, and recurring screen elements appear in the
 render. For spoken references, teaching actions, and their production review, use the shared
@@ -93,31 +96,43 @@ human-editable timeline from the shared series or course `.fcproj` template:
 2. **Place `narration.wav` and intentional pauses (non-destructive split):** Import `narration.wav`
    onto `A1` while preserving the original Fish WAV unmodified. Use the storyboard's pause intents
    and the shared [intentional pause guide](../../references/intentional-pauses.md) to split `A1`
-   (`timeline.razor` / clip split) at verified inter-sentence or paragraph silences and shift
-   downstream `A1` clips right to open clean gaps for instructional holds or section-transition
-   breathing pauses. At major section shifts (typically 3–5 sections per video, not every
-   paragraph), leave a brief tail settle (~0.4–0.6s) followed by a ~1.2–2.2s silent section-title
-   bumper `.fcgt` (with optional subtle `A2` transition SFX), and shift all downstream video beats
-   and subtitles to match the paced timeline. Do not cut words, stretch speech, or insert silence
-   mid-syllable.
+   (`timeline.razor` / clip split) at silence-verified semantic boundaries (skipping isolated
+   inter-sentence breaths/sighs non-destructively via `sourceIn`/`sourceOut` when spoken words are
+   intact). Apply tiered transition restraint: reserve silent section-title bumpers (~1.2–2.2s after
+   a ~0.4–0.6s settle) for major sections without sandwiching short shots, and use a ~0.8–1.0s
+   silent lead-in with a lightweight top-bar banner inside continuous recordings. Shift all
+   downstream video beats and subtitles to match the paced timeline; never cut inside spoken words,
+   stretch speech, or insert silence mid-syllable.
 3. **Combine `.fcgt` templates, authentic screen recordings, and VectorCraft diagrams:**
    - Apply shared `.fcgt` templates for recurring titles, section-title bumpers (and optional subtle
      running section pills), concept flows, light-mode code blocks, comparison cards, and summaries,
      setting each clip's exposed text/color/state properties from `storyboard.md` and declared
      sources. Do not fork ad-hoc styling when a shared `.fcgt` template already covers the role.
    - Place real IDE, terminal, debugger, or profiler screen recordings (such as JetBrains Rider
-     Light) directly on the timeline for authentic operational demonstrations instead of faking
-     complex software UI with graphics. Keep brightness and framing cohesive with the series visual
-     kit.
+     Light) directly on the timeline instead of faking complex software UI with graphics. Keep
+     learner-repeated steps at `1x` while speed-ramping idle waits and using freeze-frame holds for
+     in-place state comparisons, and replace illegible webpage
+     captures with native showcase cards per
+     [FilmCraft production craft](../../references/filmcraft-production-craft.md). Keep brightness
+     and framing cohesive with the series visual kit.
    - Import VectorCraft SVG/PNG diagrams for complex structural or geometric explanations.
+   - Apply purposeful FilmCraft native keyframed motion, restrained transitions, and post-speed
+     frame-boundary snapping per
+     [FilmCraft production craft](../../references/filmcraft-production-craft.md) so graphic
+     cards never present as static slide decks.
    - Implement every audio-anchored visual beat inside a shot: reveal results only when narration
      reaches them, keep exact code/outputs stable for reading, and preserve prior states when
      comparison matters.
 4. **Build integrated burned-in subtitles directly on the timeline:**
-   - Author concise subtitle lines from the verified narration and storyboard, never by dumping raw
-     `narration.txt` verbatim. Show one concise line at a time, convert spoken spellings to exact
-     written forms (e.g., `Program.cs`, `.NET 10`), omit non-spoken Fish cues, and keep factual
-     claims and negations intact.
+   - Keep subtitle wording word-for-word faithful to the spoken `narration.wav`; never paraphrase,
+     rewrite, or summarize spoken sentences into different wording, and never dump an unbroken
+     multi-sentence paragraph of `narration.txt` into one subtitle block. Segment into concise
+     single-line clauses, apply only written-form normalization (e.g., `C Sharp` to `C#`, spoken
+     digits to `0`/`1`, `Program.cs`, `.NET 10`) and omit non-spoken Fish cues while keeping exact
+     phrasing, claims, and negations intact.
+   - Anchor every subtitle's start and end timestamps to measured audio speech/silence boundaries
+     (such as `ffmpeg silencedetect`) mapped onto the paced `A1` timeline
+     (`tlStart + (relIn - srcIn)`), never word-count ratios or rough guesses.
    - Place subtitles on a dedicated FilmCraft subtitle graphics track (or styled native caption
      track) using the series-approved burned-in subtitle appearance from `video-style.md` (such as
      an integrated translucent surface pill or clean frameless typography) so subtitles blend with
@@ -133,11 +148,14 @@ assembling the rough cut:
    clearance, and closing) so obvious layout or clipping issues are fixed before handoff.
 2. **Present the editable `.fcproj` to the user** with a brief summary of tracks, applied `.fcgt`
    templates, screen-recording slots, and subtitle count so the user can open it in the FilmCraft
-   GUI, audition against `narration.wav`, drag cut points, adjust pauses/holds, and fine-tune
-   graphic text or subtitle placement directly.
+   GUI (or reload it via MCP `file.open` and verify `missingMedia: 0`), audition against
+   `narration.wav`, drag cut points, adjust pauses/holds, and fine-tune graphic text or subtitle
+   placement directly. When `.fcproj` files live in Git, ensure `*.fcproj.lock` is ignored in
+   `.gitignore`.
 3. **Export the formal `lessons/<lesson-id>/video.mp4`** (either triggered by the user in FilmCraft
-   GUI or via `filmcraft-cli` after the user's edits) using the course's declared export preset
-   (`1920x1080`, `30 fps`, H.264 `yuv420p`, AAC `48 kHz`) with subtitles burned into the pixels.
+   GUI or headlessly via `filmcraft-cli` after the user's edits) using the course's declared
+   export preset (`1920x1080`, `30 fps`, H.264 `yuv420p`, AAC `48 kHz`) with subtitles burned into
+   the pixels.
 4. **Reconcile minor human timing tweaks cleanly:** If human GUI refinement nudges cut points or
    holds without changing approved spoken words or teaching meaning, update `storyboard.md` ranges
    to match the refined timeline (and re-record `storyboard-final` if needed) rather than

@@ -37,13 +37,23 @@ added pause useful. Judge the recorded timing with the visual state rather than 
 the script or a waveform threshold alone.
 
 `build-tutorial` adds any needed instructional silence or section breathing pauses during editing, at
-verified speech boundaries. Preserve the original Fish WAV unmodified: place it on `A1`, split
-(`razor` / clip split) only at verified inter-sentence silences, and shift downstream `A1` clips
-right to open clean gaps. Place section title bumpers on video tracks during section breathers
-(with optional restrained transition SFX on `A2` so longer gaps never feel frozen), and shift all
-downstream video beats and burned-in subtitles by the cumulative offsets. Record each pause's
-source time, duration, and teaching or section reason in a project-local pause map, and update the
-final `storyboard.md` timeline ranges, captions, and composition duration before the formal render.
-Check the result at normal speed with captions visible. If the words or delivery need to change,
-revise the script through its approval path and regenerate narration instead of editing inside
-spoken words.
+verified speech boundaries. Preserve the original Fish WAV unmodified: place it on `A1`, locate
+split points via silence detection (`ffmpeg silencedetect` or waveform energy) cross-checked against
+sentence semantics so no split bisects a phrase, and check head/tail waveforms to confirm clean
+onsets. Skip isolated inter-sentence breaths or sighs non-destructively by advancing the next `A1`
+clip's `sourceIn`, then split and shift downstream `A1` clips right to open clean gaps.
+
+Apply tiered transition restraint:
+- **Major section boundaries**: ~0.4–0.6s tail settle + ~1.2–2.2s silent centered section bumper
+  (subtitles empty, optional subtle `A2` transition SFX). Do not sandwich a short shot between two
+  full-screen bumpers; use a ~0.4–0.6s breathing gap instead.
+- **Sub-milestones inside continuous screen recordings**: keep the recording moving at 1x through a
+  ~0.8–1.0s silent lead-in with a lightweight top-bar banner instead of cutting to a full-screen
+  card before any freeze-frame hold.
+
+Shift all downstream video beats and burned-in subtitles by the cumulative offsets. Record each
+pause's source time, duration, and teaching or section reason in a project-local pause map, and
+update the final `storyboard.md` timeline ranges, captions, and composition duration before the
+formal render. Check the result at normal speed with captions visible. If the words or delivery need
+to change, revise the script through its approval path and regenerate narration instead of editing
+inside spoken words.

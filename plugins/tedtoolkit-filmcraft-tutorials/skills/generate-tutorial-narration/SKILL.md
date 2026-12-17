@@ -20,8 +20,11 @@ Audition the sentence before and after each cue change together, especially acro
 shot boundary; correct tags on isolated sentences do not ensure a smooth spoken transition. If a
 new cue makes the voice restart, return the transition to design-tutorial for a cue revision and
 record any needed visual breathing room in the storyboard. If a cue produces a long breath, filler,
-or disconnected delivery, return to `design-tutorial` for a cue-free script revision and regenerate;
-do not approve the flawed WAV or disguise a spoken artifact as silence. Fish pause tags do not
+or disconnected delivery inside spoken words, return to `design-tutorial` for a cue-free script
+revision and regenerate; do not approve a flawed WAV or disguise an in-word spoken artifact as
+silence. If an isolated breath or sigh falls purely in an inter-sentence gap without corrupting
+spoken words, `build-tutorial` may skip it non-destructively at `A1` clip boundaries
+(`sourceIn`/`sourceOut`) instead of regenerating the entire WAV. Fish pause tags do not
 guarantee a duration. For a course lesson, compare delivery with the reviewed storyboard and
 preview; add any needed clean instructional silence during measured editing in `build-tutorial`.
 For a lesson with planned prediction, comparison, or inspection holds, compare the approved

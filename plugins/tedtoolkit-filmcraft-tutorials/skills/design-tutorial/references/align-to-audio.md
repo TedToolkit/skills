@@ -24,6 +24,9 @@ to those paced timeline ranges (recording silent bumpers as explicit shots/beats
 `narration.txt` and original `narration.wav` untouched. Preserve the original Fish WAV, verify that
 each added silence falls at a speech boundary, and retime affected shots and beats before recording
 `storyboard-final` again. Do not change the approved spoken words just to make the timestamps fit.
+When handing off timed subtitle cues from audio alignment, derive intervals from measured
+silence/speech boundaries in `narration.wav` mapped onto the paced `A1` timeline and keep wording
+verbatim to speech (written-form normalization only).
 
 Replace provisional timing notes with the actual audio range and spoken cue for every shot. Write
 each range in `HH:MM:SS.mmm --> HH:MM:SS.mmm` form. Keep the ranges ordered and non-overlapping, and

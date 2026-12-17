@@ -385,7 +385,10 @@ the process and a stable frame make the evidence inspectable. A reflective beat 
 need not become a forced playback pause or a quiz in the synthesized narration.
 Choose each shot's main evidence before adding titles or persistent chrome. A badge, step marker,
 footer, progress spine, or ambient graphic may aid orientation, identity, mood, or rhythm if it
-stays subordinate to code, diagrams, and results. Define the units and behavior of any progress
+stays subordinate to code, diagrams, and results. Convey emphasis through typographic hierarchy,
+semantic color, contrast, and spacing rather than self-labeling meta-tags (for example, avoid
+printing literal slogan headers such as "Core Value" when layout and typography already make the
+point stand out). Define the units and behavior of any progress
 display; do not present shot timing as lesson progress or duplicate player controls. Keep navigation
 and playback in the player unless they teach an in-video relationship. Cue the relevant line, state,
 or relation as narration reaches it, then leave the evidence readable.

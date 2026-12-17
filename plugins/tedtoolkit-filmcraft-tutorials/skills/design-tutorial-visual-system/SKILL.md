@@ -20,7 +20,9 @@ covers.
 
 Read the [tutorial series contract](../../references/tutorial-series-contract.md) for series
 boundaries, the [tutorial video style contract](../../references/tutorial-video-style.md) for
-inheritance, shared FilmCraft kit assets, burned-in subtitles, motion, and review, and the
+inheritance, shared FilmCraft kit assets, burned-in subtitles, motion, and review,
+[FilmCraft production craft](../../references/filmcraft-production-craft.md) for native
+keyframed motion and transition baselines, and the
 [tutorial workspace contract](../../references/tutorial-workspace-layout.md) for artifact
 ownership. Resolve these links relative to this `SKILL.md`; a missing linked resource is a stop
 condition.
