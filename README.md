@@ -128,3 +128,7 @@ The harness groups evals by plugin and runs them sequentially in temporary fixtu
 make real Codex calls and normally take 30 seconds to 3 minutes; static workflow-script scenarios
 make no API call. See [tests/README.md](tests/README.md) for plugin selection, assertions, judging,
 and available options.
+
+## License
+
+Licensed under the [MIT License](LICENSE).
