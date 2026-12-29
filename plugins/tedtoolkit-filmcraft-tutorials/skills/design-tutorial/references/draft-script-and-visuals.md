@@ -286,6 +286,12 @@ equivalents (`Boxer Box`, `As Const Local`, `I Comparable`, `T A C 三零零`, `
 `四点七点二`, `A P I`, `X M L`, `A I`) in `narration.txt`, while keeping exact written code
 spellings on screen and in burned-in subtitles (via subtitle written-form normalization or a 1:1
 display companion file).
+- Do not read opaque diagnostic or error codes aloud (such as `TAC300`, `TAL003`, `TAB201`) in
+  `narration.txt` when the IDE or terminal screen already shows them; state the concrete
+  consequence ("编译器直接报错/报警告") and explain the underlying design mechanism or logic instead.
+- Avoid formulaic AI copywriting structures (e.g., repetitive "问题不在 X，问题在于 Y",
+  "这很重要", "好消息是", mechanical numbered-list recitations, or slogan-like three-part
+  punchlines); write as a peer engineer explaining *why* the design works that way.
 Give each paragraph one job; make the next answer, advance, test, or reframe it. Merge repeated
 setup, definitions, and separately restarted examples; keep transitions that pose a real question,
 not ones that announce another lesson. This audit stays out of `narration.txt`. Check that the

@@ -214,6 +214,10 @@ For mixed-language scripts destined for TTS, audit `narration.txt` for dotted/un
 identifiers, unsplit camelCase/PascalCase or interface-prefixed names, unspaced diagnostic codes,
 and raw symbols (`C#`, `.NET`), and flag them before `script-approved` so spoken forms are used in
 `narration.txt` while exact written spellings stay on screen and in subtitles.
+Also flag spoken opaque diagnostic IDs (such as `TAC300`, `TAL003`) that belong only on screen, as
+well as formulaic AI transition or slogan clichés (e.g., repetitive "问题不在 X，问题在于 Y",
+"这很重要", "好消息是"), recommending plain peer-engineer phrasing that explains the underlying
+design logic.
 For novices, flag a run of definitions or spelled-out syntax before the corresponding object or
 action appears. Keep terms needed for the next step, but move exact spellings that learners can
 inspect to the frame and introduce later terms at their first useful encounter.
