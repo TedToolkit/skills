@@ -292,6 +292,9 @@ display companion file).
 - Avoid formulaic AI copywriting structures (e.g., repetitive "问题不在 X，问题在于 Y",
   "这很重要", "好消息是", mechanical numbered-list recitations, or slogan-like three-part
   punchlines); write as a peer engineer explaining *why* the design works that way.
+- Keep spoken sentences concise (preferring `。` and `；` over 80+ character comma-chained
+  sentences) so Fish TTS breathes naturally and burned-in subtitles can display complete sentences
+  without mid-sentence comma splits.
 Give each paragraph one job; make the next answer, advance, test, or reframe it. Merge repeated
 setup, definitions, and separately restarted examples; keep transitions that pose a real question,
 not ones that announce another lesson. This audit stays out of `narration.txt`. Check that the

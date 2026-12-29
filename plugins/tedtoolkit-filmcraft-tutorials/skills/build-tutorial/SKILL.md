@@ -133,10 +133,14 @@ human-editable timeline from the shared series or course `.fcproj` template:
 4. **Build integrated burned-in subtitles directly on the timeline:**
    - Keep subtitle wording word-for-word faithful to the spoken `narration.wav`; never paraphrase,
      rewrite, or summarize spoken sentences into different wording, and never dump an unbroken
-     multi-sentence paragraph of `narration.txt` into one subtitle block. Segment into concise
-     single-line clauses, apply only written-form normalization (e.g., `C Sharp` to `C#`, spoken
-     digits to `0`/`1`, `Program.cs`, `.NET 10`) and omit non-spoken Fish cues while keeping exact
-     phrasing, claims, and negations intact.
+     multi-sentence paragraph of `narration.txt` into one subtitle block. Keep a complete sentence
+     on one subtitle clip whenever possible: split primarily at sentence-ending punctuation
+     (`。！？` / `.!?`), fall back to semicolons (`；` / `;`) only if a single sentence exceeds
+     comfortable single-line width, and avoid splitting ordinary sentences at commas (`，`) or
+     leaving dangling trailing commas (use commas only as a last resort when a semicolon-free
+     clause would overflow the safe area). Apply only written-form normalization (e.g., `C Sharp`
+     to `C#`, spoken digits to `0`/`1`, `Program.cs`, `.NET 10`) and omit non-spoken Fish cues
+     while keeping exact phrasing, claims, and negations intact.
    - Anchor every subtitle's start and end timestamps to measured audio speech/silence boundaries
      (such as `ffmpeg silencedetect`) mapped onto the paced `A1` timeline
      (`tlStart + (relIn - srcIn)`), never word-count ratios or rough guesses.
