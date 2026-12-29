@@ -272,10 +272,20 @@ stable visual state, and reveal or resumption in the provisional storyboard. Add
 during production editing instead of encoding its timing with punctuation.
 Before handoff, read `narration.txt` alone and then with the storyboard, aloud where possible;
 bracket cues are directions, not spoken words. Rewrite unclear referents, nested clauses, stacked
-abstractions, and dense terms or numbers as conversational progression. Every name, acronym,
-identifier, notation, and numeral needs an obvious spoken form and a reason to be heard. Use the
+abstractions, and dense terms or numbers as conversational progression. Every name, acronym, identifier, notation, and numeral needs an obvious spoken form and a reason to be heard. Use the
 course language for narration and learner-facing labels; preserve literal code, commands, source
 strings, and needed terms, but translate ordinary descriptors and read mixed-language lines aloud.
+For mixed-language TTS scripts (for example Chinese narration with English code or identifiers),
+write TTS-safe spoken forms in `narration.txt` so the voice synthesizer does not mispronounce
+compound tokens: never leave dotted, underscored, or hyphenated identifiers (`Boxer.Box`,
+`AsConst.Local`, `TedToolkit.Assertions`, `dotnet-package-skills`, `ANNOTATIONS_MAINTENANCE`),
+unsplit camelCase/PascalCase or interface-prefixed names (`IComparable`, `IDisposable`,
+`IReadOnlyList`, `TechnicalDebt`, `Workaround`, `readonly`), unspaced diagnostic codes (`TAC300`,
+`TAL003`), or raw symbols (`C#`, `.NET 6`, `4.7.2`) in `narration.txt`. Use their spaced or spoken
+equivalents (`Boxer Box`, `As Const Local`, `I Comparable`, `T A C 三零零`, `C Sharp`, `dot net 六`,
+`四点七点二`, `A P I`, `X M L`, `A I`) in `narration.txt`, while keeping exact written code
+spellings on screen and in burned-in subtitles (via subtitle written-form normalization or a 1:1
+display companion file).
 Give each paragraph one job; make the next answer, advance, test, or reframe it. Merge repeated
 setup, definitions, and separately restarted examples; keep transitions that pose a real question,
 not ones that announce another lesson. This audit stays out of `narration.txt`. Check that the

@@ -65,11 +65,15 @@ the free model. Do not silently retry with a different model.
 
 Place `narration.wav` beside `narration.txt` unless the user selects another output path. Run a dry
 run first to confirm the model, UTF-8 input byte count, destination, existing output, previous
-request status, and request lock without contacting Fish:
+request status, request lock, and `pronunciationWarnings` without contacting Fish:
 
 ```bash
 node <resolved-fish-tts.mjs> narration.txt narration.wav --dry-run
 ```
+
+If `pronunciationWarnings` lists risky mixed-language tokens (dotted identifiers, unsplit
+camelCase, unspaced diagnostic codes, or raw symbols like `C#` / `.NET`), return `narration.txt` to
+`design-tutorial` to normalize those tokens to TTS-safe spoken forms before making a paid request.
 
 A direct request to generate the named narration authorizes the API call. Otherwise, show the dry-run
 boundary before making the paid request. Then run:

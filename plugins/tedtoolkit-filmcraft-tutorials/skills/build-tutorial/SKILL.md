@@ -120,6 +120,13 @@ human-editable timeline from the shared series or course `.fcproj` template:
      frame-boundary snapping per
      [FilmCraft production craft](../../references/filmcraft-production-craft.md) so graphic
      cards never present as static slide decks.
+   - On multi-card or multi-step graphics (3-column flows, 4- or 6-card grids, lists), highlight the
+     active item currently being spoken with clear visual contrast (distinct tint, bold border, muted
+     inactive items) synchronized to spoken cue timestamps rather than leaving a static highlight on
+     one card.
+   - Do not apply continuous camera zoom (Ken Burns) over dense code or IDE captures while viewers
+     are reading code; keep the code frame steady and animate attention cues (highlight bands or
+     callouts) cleanly instead.
    - Implement every audio-anchored visual beat inside a shot: reveal results only when narration
      reaches them, keep exact code/outputs stable for reading, and preserve prior states when
      comparison matters.

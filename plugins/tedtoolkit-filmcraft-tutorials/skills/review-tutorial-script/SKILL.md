@@ -210,6 +210,10 @@ replace them with familiar material whose differences actually support the lesso
 Check language consistency in read-aloud text and learner-facing storyboard labels. Keep literal
 code, commands, source strings, and needed technical names exact; flag an untranslated ordinary
 descriptor that makes the speaker switch languages without serving the explanation.
+For mixed-language scripts destined for TTS, audit `narration.txt` for dotted/underscored/hyphenated
+identifiers, unsplit camelCase/PascalCase or interface-prefixed names, unspaced diagnostic codes,
+and raw symbols (`C#`, `.NET`), and flag them before `script-approved` so spoken forms are used in
+`narration.txt` while exact written spellings stay on screen and in subtitles.
 For novices, flag a run of definitions or spelled-out syntax before the corresponding object or
 action appears. Keep terms needed for the next step, but move exact spellings that learners can
 inspect to the frame and introduce later terms at their first useful encounter.

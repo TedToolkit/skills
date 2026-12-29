@@ -79,24 +79,74 @@ function isWave(buffer) {
     buffer.subarray(8, 12).toString("ascii") === "WAVE";
 }
 
+function findPronunciationWarnings(text) {
+  const stripped = text.replace(/\[[a-z][a-z0-9_-]*\]/g, " ");
+  const patterns = [
+    /[A-Za-z][A-Za-z0-9]*[._-][A-Za-z0-9_.-]+/g,
+    /\b[A-Za-z]*(?:[a-z][A-Z]|[A-Z]{2,}[a-z])[A-Za-z]*\b/g,
+    /\b[A-Za-z]{2,}\d+\b/g,
+    /\.NET\b|C#/g,
+  ];
+  const warnings = new Set();
+  for (const pattern of patterns) {
+    for (const match of stripped.matchAll(pattern)) {
+      warnings.add(match[0]);
+    }
+  }
+  return [...warnings];
+}
+
 function normalizeWave(buffer) {
   if (!isWave(buffer)) throw new Error("Fish Audio response is not a RIFF/WAVE file");
-  if (buffer.length < 44 || buffer.toString("ascii", 12, 16) !== "fmt " ||
-      buffer.readUInt32LE(16) !== 16 || buffer.readUInt16LE(20) !== 1 ||
-      buffer.toString("ascii", 36, 40) !== "data") {
-    throw new Error("Fish Audio response has an unsupported WAV layout");
+  // Walk the chunks instead of assuming a fixed 44-byte header; Fish may add extra chunks
+  // (for example LIST) and streaming headers may carry placeholder lengths.
+  let offset = 12;
+  let fmt = null;
+  let dataStart = -1;
+  while (offset + 8 <= buffer.length) {
+    const id = buffer.toString("ascii", offset, offset + 4);
+    const size = buffer.readUInt32LE(offset + 4);
+    if (id === "fmt ") {
+      if (offset + 8 + 16 > buffer.length) break;
+      fmt = {
+        format: buffer.readUInt16LE(offset + 8),
+        channels: buffer.readUInt16LE(offset + 10),
+        sampleRate: buffer.readUInt32LE(offset + 12),
+        blockAlign: buffer.readUInt16LE(offset + 20),
+        bits: buffer.readUInt16LE(offset + 22),
+      };
+    } else if (id === "data") {
+      dataStart = offset + 8;
+      break;
+    }
+    offset += 8 + size + (size % 2);
   }
-  if (buffer.readUInt32LE(24) !== NARRATION_SAMPLE_RATE) {
-    throw new Error(`Fish Audio response has unexpected sample rate: ${buffer.readUInt32LE(24)}`);
+  if (!fmt || dataStart < 0) throw new Error("Fish Audio response has an unsupported WAV layout");
+  if (fmt.format !== 1 || fmt.bits !== 16) {
+    throw new Error(`Fish Audio response is not 16-bit PCM (format ${fmt.format}, ${fmt.bits} bits)`);
   }
-  const blockAlign = buffer.readUInt16LE(32);
-  if (!blockAlign || (buffer.length - 44) % blockAlign !== 0) {
+  if (fmt.sampleRate !== NARRATION_SAMPLE_RATE) {
+    throw new Error(`Fish Audio response has unexpected sample rate: ${fmt.sampleRate}`);
+  }
+  if (!fmt.blockAlign) throw new Error("Fish Audio response has an invalid block alignment");
+  const pcmLength = buffer.length - dataStart;
+  if (pcmLength % fmt.blockAlign !== 0) {
     throw new Error("Fish Audio response has incomplete PCM frames");
   }
-  // Fish can return streaming WAV headers with placeholder RIFF and data lengths.
-  buffer.writeUInt32LE(buffer.length - 8, 4);
-  buffer.writeUInt32LE(buffer.length - 44, 40);
-  return buffer;
+  const header = Buffer.alloc(44);
+  header.write("RIFF", 0, "ascii");
+  header.writeUInt32LE(36 + pcmLength, 4);
+  header.write("WAVEfmt ", 8, "ascii");
+  header.writeUInt32LE(16, 16);
+  header.writeUInt16LE(1, 20);
+  header.writeUInt16LE(fmt.channels, 22);
+  header.writeUInt32LE(fmt.sampleRate, 24);
+  header.writeUInt32LE(fmt.sampleRate * fmt.blockAlign, 28);
+  header.writeUInt16LE(fmt.blockAlign, 32);
+  header.writeUInt16LE(fmt.bits, 34);
+  header.write("data", 36, "ascii");
+  header.writeUInt32LE(pcmLength, 40);
+  return Buffer.concat([header, buffer.subarray(dataStart)]);
 }
 
 function enableEnvironmentProxy() {
@@ -148,6 +198,7 @@ try {
   if (options.dryRun) {
     const record = readRequestRecord(recordPath);
     requestSummary.lastAttemptStatus = record.attempts.at(-1)?.status ?? "none";
+    requestSummary.pronunciationWarnings = findPronunciationWarnings(narrationText);
     console.log(JSON.stringify(requestSummary, null, 2));
     process.exit(0);
   }
@@ -235,7 +286,15 @@ try {
         throw new Error(`Fish Audio returned ${response.status} ${response.statusText}${detail ? `: ${detail}` : ""}`);
       }
 
-      const audio = normalizeWave(Buffer.from(await response.arrayBuffer()));
+      const rawAudio = Buffer.from(await response.arrayBuffer());
+      let audio;
+      try {
+        audio = normalizeWave(rawAudio);
+      } catch (error) {
+        // Keep the paid response for inspection instead of losing it.
+        fs.writeFileSync(`${outputPath}.raw-response`, rawAudio);
+        throw error;
+      }
       const temporaryPath = path.join(
         path.dirname(outputPath),
         `.${path.basename(outputPath)}.${process.pid}.${Date.now()}.tmp`,
