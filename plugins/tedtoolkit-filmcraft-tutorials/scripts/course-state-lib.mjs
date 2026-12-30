@@ -391,7 +391,7 @@ export async function hashFile(filePath) {
   return `sha256:${hash.digest("hex")}`;
 }
 
-export function requiredLessonFiles(lesson, stage) {
+export function requiredLessonFiles(lesson, stage, { requireVideoDescription = false } = {}) {
   const index = stageIndex(stage);
   if (index < stageIndex("outline-draft")) return [];
   const base = `lessons/${lesson.id}`;
@@ -408,6 +408,9 @@ export function requiredLessonFiles(lesson, stage) {
   }
   if (index >= stageIndex("video-verified")) {
     files.push(`${base}/video.mp4`);
+    if (requireVideoDescription || lesson.records?.["video-verified"]?.videoDescriptionRequired === true) {
+      files.push(`${base}/description.txt`);
+    }
     if (lesson.records?.["script-draft"]?.shotMappingRequired === true ||
         lesson.records?.["storyboard-final"]?.visualBeatReviewRequired === true) {
       files.push(`${base}/video-shot-review.md`);
@@ -677,6 +680,85 @@ export function extractVisualDescriptions(markdown) {
   return descriptions;
 }
 
+function parseChapterTimestamp(token) {
+  const mmss = /^(\d{2}):(\d{2})$/.exec(token);
+  if (mmss) {
+    const minutes = Number(mmss[1]);
+    const seconds = Number(mmss[2]);
+    if (seconds >= 60) return Number.NaN;
+    return minutes * 60 + seconds;
+  }
+  const hhmmss = /^(\d{1,2}):(\d{2}):(\d{2})$/.exec(token);
+  if (hhmmss) {
+    const hours = Number(hhmmss[1]);
+    const minutes = Number(hhmmss[2]);
+    const seconds = Number(hhmmss[3]);
+    if (minutes >= 60 || seconds >= 60) return Number.NaN;
+    return hours * 3600 + minutes * 60 + seconds;
+  }
+  return Number.NaN;
+}
+
+export function validatePlainTextCollectionDescription(contents, label = "course-description.txt") {
+  const text = contents.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").trim();
+  if (!text || normalizeSpokenText(text) === "") {
+    throw new Error(`${label} must contain non-empty learner-facing text`);
+  }
+  if (/^\s*#{1,6}[ \t]+\S/m.test(text)) {
+    throw new Error(`${label} must be plain text without Markdown ATX headings`);
+  }
+  if (/```/.test(text)) {
+    throw new Error(`${label} must be plain text without fenced code blocks`);
+  }
+  return text;
+}
+
+export function parseLessonDescription(contents) {
+  const text = validatePlainTextCollectionDescription(contents, "description.txt");
+  const chapters = [];
+  for (const line of text.split("\n")) {
+    const match = /^\s*((?:\d{1,2}:)?\d{2}:\d{2})[ \t]+(\S.*)$/.exec(line);
+    if (!match) continue;
+    const timecode = match[1];
+    const label = match[2].trim();
+    const seconds = parseChapterTimestamp(timecode);
+    if (!Number.isFinite(seconds)) {
+      throw new Error(`description.txt has an invalid chapter timestamp: ${timecode}`);
+    }
+    chapters.push({ timecode, seconds, label, raw: `${timecode} ${label}` });
+  }
+  if (chapters.length < 2) {
+    throw new Error("description.txt must include at least two timestamped chapters starting at 00:00");
+  }
+  if (chapters[0].seconds !== 0) {
+    throw new Error(`description.txt chapter timestamps must start at 00:00 (found ${chapters[0].timecode})`);
+  }
+  for (let index = 1; index < chapters.length; index += 1) {
+    if (chapters[index].seconds <= chapters[index - 1].seconds) {
+      throw new Error(
+        `description.txt chapter timestamps must be strictly ascending (${chapters[index - 1].timecode} -> ${chapters[index].timecode})`,
+      );
+    }
+  }
+  return { text, chapters };
+}
+
+export function validateLessonDescription(root, lesson) {
+  const descriptionPath = safeCoursePath(root, `lessons/${lesson.id}/description.txt`);
+  if (!fs.existsSync(descriptionPath.absolute) || !fs.statSync(descriptionPath.absolute).isFile()) {
+    throw new Error(`missing required artifact: ${descriptionPath.relative}`);
+  }
+  const contents = fs.readFileSync(descriptionPath.absolute, "utf8");
+  const parsed = parseLessonDescription(contents);
+  const lessonPath = safeCoursePath(root, `lessons/${lesson.id}/lesson.md`);
+  const lessonCard = fs.readFileSync(lessonPath.absolute, "utf8");
+  const question = extractPostLessonQuestion(lessonCard);
+  if (!normalizeSpokenText(parsed.text).includes(normalizeSpokenText(question))) {
+    throw new Error("description.txt must include the current ## Post-lesson question from lesson.md");
+  }
+  return parsed;
+}
+
 function releaseVisibleText(html) {
   return normalizeSpokenText(
     html
@@ -846,10 +928,10 @@ function videoShotReviewIssues(root, lessonId) {
   }
 }
 
-export function validateLessonArtifacts(root, lesson, stage) {
+export function validateLessonArtifacts(root, lesson, stage, { requireVideoDescription = false } = {}) {
   const errors = [];
   const id = lesson.id;
-  for (const relativePath of requiredLessonFiles(lesson, stage)) {
+  for (const relativePath of requiredLessonFiles(lesson, stage, { requireVideoDescription })) {
     try {
       const resolved = safeCoursePath(root, relativePath);
       if (!fs.existsSync(resolved.absolute) || !fs.statSync(resolved.absolute).isFile()) {
@@ -915,6 +997,14 @@ export function validateLessonArtifacts(root, lesson, stage) {
       validateVideoBeatReview(lessonRoot, shots.flatMap((shot) => shot.beats));
     } catch (error) {
       errors.push(issue("VIDEO_BEAT_REVIEW", error.message, id));
+    }
+  }
+  if (stageIndex(stage) >= stageIndex("video-verified") &&
+      (requireVideoDescription || lesson.records?.["video-verified"]?.videoDescriptionRequired === true)) {
+    try {
+      validateLessonDescription(root, lesson);
+    } catch (error) {
+      errors.push(issue("VIDEO_DESCRIPTION", error.message, id));
     }
   }
   if (stageIndex(stage) >= stageIndex("video-verified") &&
@@ -1144,6 +1234,17 @@ export async function validateCourse(rootInput, stateOverride) {
       errors.push(issue("LEARNER_DOCUMENTS", error.message));
     }
   }
+  const courseDescriptionPath = path.join(root, "course-description.txt");
+  if (fs.existsSync(courseDescriptionPath) && fs.statSync(courseDescriptionPath).isFile()) {
+    try {
+      validatePlainTextCollectionDescription(
+        fs.readFileSync(courseDescriptionPath, "utf8"),
+        "course-description.txt",
+      );
+    } catch (error) {
+      errors.push(issue("COURSE_DESCRIPTION", error.message));
+    }
+  }
   const graph = validateDependencyGraph(state);
   errors.push(...graph.errors);
   const lessons = [];
@@ -1324,6 +1425,30 @@ export async function validateCourse(rootInput, stateOverride) {
                 issue(
                   "RELEASE_COVERAGE",
                   "index.html does not expose the current visual descriptions",
+                  lesson.id,
+                ),
+              );
+            }
+          }
+          const stateLesson = stateLessonById.get(lesson.id);
+          if (stateLesson?.records?.["video-verified"]?.videoDescriptionRequired === true) {
+            const descSourcePath = `lessons/${lesson.id}/description.txt`;
+            const descHash = await hashFile(safeCoursePath(root, descSourcePath).absolute);
+            const packagedDescs = Object.entries(current)
+              .filter(([, value]) => value === descHash)
+              .map(([relativePath]) => path.posix.relative(releaseDirectory.relative, relativePath));
+            if (packagedDescs.length === 0) {
+              errors.push(issue("RELEASE_COVERAGE", `release does not contain current ${descSourcePath}`, lesson.id));
+            }
+            const parsedDesc = parseLessonDescription(
+              fs.readFileSync(safeCoursePath(root, descSourcePath).absolute, "utf8"),
+            );
+            const descVisible = markedSectionVisibleText(indexHtml, "data-lesson-description", lesson.id);
+            if (!descVisible || !parsedDesc.chapters.every((chapter) => descVisible.includes(normalizeSpokenText(chapter.raw)))) {
+              errors.push(
+                issue(
+                  "RELEASE_COVERAGE",
+                  "index.html does not expose the current lesson description and verified chapters",
                   lesson.id,
                 ),
               );

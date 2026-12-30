@@ -9,6 +9,7 @@ use its own `course.config.json`, `course-state.json`, outline, lessons, and pro
 ```text
 <series-root>/
 ├── README.md
+├── series-description.txt        # optional plain-text series collection description
 ├── course-series.json
 ├── series-standards/              # created when shared visual work is requested
 │   ├── <shared style entry>.css
@@ -58,6 +59,9 @@ optional Extension routes, case use, and exceptions to a shared convention. Do n
 into every course README. An exception must name the shared rule it changes; silence inherits the
 series rule. Course outlines and lesson cards may restate small learner-facing facts when needed for
 navigation or instruction, but they do not become competing sources for shared README policy.
+An optional `series-description.txt` at the series root may provide a concise plain-text series
+collection description derived from the series `README.md` under the
+[video description contract](tutorial-video-description.md).
 
 ## Series document
 

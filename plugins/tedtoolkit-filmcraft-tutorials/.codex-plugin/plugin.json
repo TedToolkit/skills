@@ -1,7 +1,7 @@
 {
   "name": "tedtoolkit-filmcraft-tutorials",
-  "version": "0.7.0",
-  "description": "Plan tutorial series and courses, design their shared FilmCraft visual kit, then review lesson outlines, script, narrate, storyboard, assemble and refine FilmCraft videos, cover, validate, and package narrated tutorials.",
+  "version": "0.8.0",
+  "description": "Plan tutorial series and courses, design their shared FilmCraft visual kit, then review lesson outlines, script, narrate, storyboard, assemble and refine FilmCraft videos, author verified video/collection descriptions, cover, validate, and package narrated tutorials.",
   "author": {
     "name": "TedToolkit"
   },
@@ -9,7 +9,7 @@
   "interface": {
     "displayName": "TedToolkit FilmCraft Tutorials",
     "shortDescription": "Produce narrated FilmCraft tutorial courses",
-    "longDescription": "File-based workflows for planning multi-course tutorial series and individual courses, designing a reusable FilmCraft visual kit (.fcgt motion-graphics templates, .fcproj series templates, burned-in subtitle styles, and optional VectorCraft diagrams), reviewing and approving a lesson narrative outline before scripting, resuming production from verified state, detecting stale artifacts, co-designing scripts and provisional storyboards, generating narration with Fish Audio from a saved voice model ID, finalizing storyboards against verified timing, assembling human-editable FilmCraft timelines (combining templates, real screen recordings, and integrated burned-in subtitles), creating coherent course and lesson covers, and packaging verified offline learner releases.",
+    "longDescription": "File-based workflows for planning multi-course tutorial series and individual courses (including plain-text collection descriptions), designing a reusable FilmCraft visual kit (.fcgt motion-graphics templates, .fcproj series templates, burned-in subtitle styles, and optional VectorCraft diagrams), reviewing and approving a lesson narrative outline before scripting, resuming production from verified state, detecting stale artifacts, co-designing scripts and provisional storyboards, generating narration with Fish Audio from a saved voice model ID, finalizing storyboards against verified timing, assembling human-editable FilmCraft timelines (combining templates, real screen recordings, and integrated burned-in subtitles), authoring verified platform-ready video descriptions, creating coherent course and lesson covers, and packaging verified offline learner releases.",
     "developerName": "TedToolkit",
     "category": "Productivity",
     "capabilities": ["Interactive", "Write"],

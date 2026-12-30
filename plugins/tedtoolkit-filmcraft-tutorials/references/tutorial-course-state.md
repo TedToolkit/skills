@@ -36,8 +36,10 @@ The required `course.config.json` fields are `courseId`, `title`, `slug`, `conte
 `outline`. `outline` is a course-root-relative path to the readable course plan. `courseId` must
 match `course-state.json`.
 Optional `learnerDocuments` is an array of distinct course-root-relative learner-facing files.
-New courses list their practice document there. The validator checks that each listed file exists;
-a packaged release must contain its current bytes and expose a local link in `index.html`.
+New courses list both `course-description.txt` and `practice.md` there. The validator checks that
+each listed file exists; when `course-description.txt` exists at the course root, it also checks
+that the file is non-empty plain text without Markdown headings or code fences. A packaged release
+must contain each listed document's current bytes and expose a local link in `index.html`.
 
 New courses also record the production contract below. Existing courses that omit `video` or
 `cover` use these same defaults so the configuration change is backward compatible.
@@ -118,7 +120,7 @@ Required cumulative lesson artifacts are:
 | `script-approved` | No new file; a fresh script snapshot plus `approvalSource` |
 | `narration-final` | `narration.wav` |
 | `storyboard-final` | `storyboard.md` |
-| `video-verified` | `video.mp4`, `video-shot-review.md` for records with `shotMappingRequired` or `visualBeatReviewRequired`, `video-review.json` plus its referenced media for `visualBeatReviewRequired`, and `video-source.json` plus its editable FilmCraft project for `videoSourceRequired` |
+| `video-verified` | `video.mp4`, `description.txt` for records with `videoDescriptionRequired`, `video-shot-review.md` for records with `shotMappingRequired` or `visualBeatReviewRequired`, `video-review.json` plus its referenced media for `visualBeatReviewRequired`, and `video-source.json` plus its editable FilmCraft project for `videoSourceRequired` |
 | `cover-verified` | Root `cover-system.md`, root `course-cover.png`, and lesson `cover.png` |
 
 The Fish helper also keeps `narration.wav.fish-request.json` beside the WAV as local request
@@ -203,6 +205,13 @@ declared `templates` and `media` as `sourceDependencies` (relative to the visual
 Later project, template, or media edits make `video-verified` and downstream claims stale. Generated
 final renders and temporary export caches stay outside `lessons/<lesson-id>/filmcraft/`.
 
+New or re-recorded `video-verified` records also set `videoDescriptionRequired: true` and
+fingerprint `lessons/<lesson-id>/description.txt` through `video-verified` and `cover-verified`.
+Validation checks that `description.txt` is non-empty plain text (no Markdown ATX headings or fenced
+code blocks), has at least two strictly ascending `MM:SS` or `HH:MM:SS` chapter timestamps starting
+at `00:00`, and includes the exact current `## Post-lesson question` from `lesson.md`. Existing
+`video-verified` records without `videoDescriptionRequired` remain valid for backward compatibility.
+
 Run [`validate-course.mjs`](../scripts/validate-course.mjs) before resuming work and before
 packaging. It recomputes fingerprints rather than trusting declared status. A changed or missing
 file makes its record and all downstream claims stale. Do not repair stale state by copying old
@@ -226,6 +235,9 @@ also expose that question as visible static page text in a container identified 
 An optional `## Visual descriptions` section must be unique and non-empty. When it exists in a
 packaged lesson, the release must expose its current text in a container identified by
 `data-visual-descriptions="<lesson-id>"`.
+When a published lesson has `videoDescriptionRequired`, the packaged release must contain its
+current `lessons/<lesson-id>/description.txt` bytes and `index.html` must expose its verified
+chapter outline inside a visible element with `data-lesson-description="<lesson-id>"`.
 
 ## Storyboard timing required for deterministic validation
 

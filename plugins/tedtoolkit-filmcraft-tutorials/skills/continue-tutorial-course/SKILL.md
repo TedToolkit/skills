@@ -68,7 +68,8 @@ Use the effective verified state rather than the declared state:
   preview (`storyboard-preview.md`), followed by explicit human approval
 - `script-approved` → `generate-tutorial-narration`
 - `narration-final` → `design-tutorial` for final storyboard timing
-- `storyboard-final` → `build-tutorial` (if `lessons/<id>/filmcraft/*.fcproj` already exists as an
+- `storyboard-final` → `build-tutorial` (produces the verified `video.mp4` and learner-facing
+  `description.txt`; if `lessons/<id>/filmcraft/*.fcproj` already exists as an
   assembled rough cut awaiting human GUI refinement or export, report that handoff state clearly
   instead of blindly overwriting the human-editable timeline)
 - `video-verified` → `create-tutorial-cover`; establish `cover-system.md` and `course-cover.png`

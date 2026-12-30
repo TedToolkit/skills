@@ -362,5 +362,6 @@ full narration, precise timestamps, or animation specifications here. Identify t
 core lessons for `outline-tutorial-lesson` and pass along each outcome, scope, and source
 references; there may be more than one valid starting lesson.
 
-For a file-based course, complete the planning workspace and validation described in the file-based
-course planning reference before handoff.
+For a file-based course, complete the planning workspace (including `course-description.txt`
+and `practice.md`) and validation described in the file-based course planning reference before
+handoff.

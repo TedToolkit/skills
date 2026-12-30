@@ -3,10 +3,10 @@ name: build-tutorial
 description: >-
   Assemble, refine, review, verify, and export one narrated tutorial video in FilmCraft from a
   lesson script, final storyboard, generated narration audio, shared .fcgt templates, and optional
-  real screen recordings or VectorCraft diagrams. Use for video production, rough-cut timeline
-  assembly, human-in-the-loop GUI handoff, audio-visual synchronization review, or changes to an
-  existing tutorial video. Do not use for course-level curriculum planning, script-only work, or
-  storyboard-only work.
+  real screen recordings or VectorCraft diagrams, then produce its verified learner-facing video
+  description. Use for video production, rough-cut timeline assembly, human-in-the-loop GUI
+  handoff, audio-visual synchronization review, or changes to an existing tutorial video. Do not use
+  for course-level curriculum planning, script-only work, or storyboard-only work.
 ---
 
 # Build Tutorial
@@ -25,6 +25,8 @@ specimens) with available verified lesson frames.
 Read the [course state contract](../../references/tutorial-course-state.md) and resolve the packaged
 [`validate-course.mjs`](../../scripts/validate-course.mjs) and
 [`record-course-stage.mjs`](../../scripts/record-course-stage.mjs) relative to this `SKILL.md`.
+Read the [tutorial video description contract](../../references/tutorial-video-description.md) when
+authoring or revising the learner-facing `description.txt`.
 Read [FilmCraft production craft](../../references/filmcraft-production-craft.md) for native
 keyframed motion, transition pacing, single-pass recording speed-ramping, frame-boundary alignment,
 live GUI/MCP synchronization, and headless export checks.
@@ -188,18 +190,34 @@ Before recording `video-verified`:
      generate input-bound beat clips and before/cue/after frames, inspect them at normal speed,
      and complete `video-shot-review.md` with one `Shot S01` row per storyboard shot in order
      (`HH:MM:SS.mmm`, `Pass`, and observed match or justified difference) plus beat observations.
-2. **Route upstream defects cleanly:**
+2. **Author and verify `lessons/<lesson-id>/description.txt`:**
+   - Write UTF-8 plain text per the
+     [tutorial video description contract](../../references/tutorial-video-description.md), ready
+     for Bilibili/YouTube copy-paste and offline packaging:
+     - 1–2 sentence above-the-fold opening stating the concrete problem and takeaway (no greetings
+       or engagement asks);
+     - 3–6 semantic teaching chapters starting at `00:00` in strictly ascending `MM:SS` (or
+       `HH:MM:SS`) order derived from the **verified final `video.mp4`** (never invented before
+       export and never mechanically dumping raw `Shot S01` or `P01` IDs);
+     - 3–5 concise key takeaways (reusable conclusions, criteria, tradeoffs, or essential commands);
+     - the exact learner-facing text of `## Post-lesson question` from `lesson.md` (no answer
+       reveal or scoring);
+     - optional prerequisites and companion resource/repository pointers.
+   - Keep it free of Markdown ATX headings (`#`), fenced code blocks (` ``` `), HTML tags, and
+     internal authoring IDs.
+3. **Route upstream defects cleanly:**
    - Fix timeline, template-property, subtitle-placement, or export issues in the FilmCraft
      project here.
    - Route shared visual defects to the owning `.fcgt` template / `video-style.md` (or
      `design-tutorial-visual-system` for series-wide changes).
    - Route spoken-content changes back to `design-tutorial` → `review-tutorial-script` →
      `generate-tutorial-narration`.
-3. **Record verification:**
-   - Confirm `lessons/<lesson-id>/video.mp4`, `lessons/<lesson-id>/video-source.json`, and
-     `lessons/<lesson-id>/video-shot-review.md` (plus `video-review.json` when beat review is
-     required) pass every check.
+4. **Record verification:**
+   - Confirm `lessons/<lesson-id>/video.mp4`, `lessons/<lesson-id>/description.txt`,
+     `lessons/<lesson-id>/video-source.json`, and `lessons/<lesson-id>/video-shot-review.md` (plus
+     `video-review.json` when beat review is required) pass every check.
    - Call `record-course-stage.mjs` for `video-verified` and re-run `validate-course.mjs`.
-   - Report the editable `.fcproj` path, `video.mp4` path, verification performed, whether any
-     representative learner trial occurred, and any remaining limitation. Keep `video-shot-review.md`,
-     `video-review/`, `video-source.json`, and `filmcraft/` out of the learner release.
+   - Report the editable `.fcproj` path, `video.mp4` path, `description.txt` path, verification
+     performed, whether any representative learner trial occurred, and any remaining limitation. Keep
+     `video-shot-review.md`, `video-review/`, `video-source.json`, and `filmcraft/` out of the
+     learner release, while keeping `description.txt` in the learner release.

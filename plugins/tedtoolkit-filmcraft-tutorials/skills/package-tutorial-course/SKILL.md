@@ -15,7 +15,8 @@ under one directory, then archives that directory as ZIP. Do not upload or distr
 externally without the user's authorization.
 Follow the shared [tutorial workspace contract](../../references/tutorial-workspace-layout.md) for
 canonical lesson artifacts and the authoring-versus-release boundary.
-Read the [course state contract](../../references/tutorial-course-state.md) and resolve the packaged
+Read the [course state contract](../../references/tutorial-course-state.md) and
+[tutorial video description contract](../../references/tutorial-video-description.md), and resolve the packaged
 [`validate-course.mjs`](../../scripts/validate-course.mjs) and
 [`record-course-release.mjs`](../../scripts/record-course-release.mjs) relative to this `SKILL.md`.
 
@@ -53,6 +54,17 @@ Prefer the course-local `tools/package-course.mjs`; invoke it from the course ro
 metadata, then collect intentionally published learner documents, referenced assets/examples,
 formal videos, `course-cover.png`, and lesson covers into a generated output directory and ZIP.
 Keep `narration.txt` and any transcript or subtitle text out of the release.
+Include `lessons/<lesson-id>/description.txt` as a learner-facing release artifact (distinct from
+`narration.txt` and subtitle sidecars, which remain forbidden). For every published lesson that has
+`lessons/<lesson-id>/description.txt`, copy it into the release directory (so learners and platform
+publishers have the ready-to-paste text) and render its learner-facing description—summary,
+clickable timestamped chapters seeking the local `<video>`, key takeaways, and optional
+prerequisites/resources—inside a visible element marked with `data-lesson-description="<lesson-id>"`
+that switches with the selected lesson. Keep `data-post-lesson-question="<lesson-id>"` (either
+inside or adjacent to it) and any `data-visual-descriptions="<lesson-id>"` intact, without exposing
+author-only notes from `lesson.md`.
+When `course-description.txt` exists (and via `learnerDocuments`), copy it into the release and
+expose its local link (or course overview summary) on `index.html`.
 Keep `video-shot-review.md` in the authoring workspace; it records production verification and is
 not a learner-facing course file. Keep `video-source.json` and the editable `filmcraft/` project
 (including `.fcproj` and `.fcgt` files) there as well; publish the verified `video.mp4`, not the
@@ -152,13 +164,15 @@ do not describe a lesson as the next course.
 ## Verify and hand off
 
 Run the packaging script and test ZIP integrity. Inspect the archive listing and confirm that its
-top-level folder contains `index.html`, intended course documents, `course-cover.png`, and each video and lesson
-cover referenced by the HTML; there must be no absolute or network-dependent
+top-level folder contains `index.html`, intended course documents (including `course-description.txt`
+when present), `course-cover.png`, and each video, lesson cover, and `description.txt` (when
+present) referenced by the HTML; there must be no absolute or network-dependent
 media path. Open the extracted HTML as a local file when
 the environment supports it, and check the unpublished/locked/completed behavior, compact lesson
 metadata, conditional next-lesson navigation, burned-in subtitles, no separate transcript or
-subtitle files, one static post-lesson question per published lesson, any authored visual descriptions, initial poster
-display, and the absence of autoplay. A published narrated
+subtitle files, one static post-lesson question per published lesson, rendered lesson description
+and clickable chapter timestamps (`data-lesson-description`) when present, any authored visual
+descriptions, initial poster display, and the absence of autoplay. A published narrated
 lesson without a cover or post-lesson question prevents a finished
 release; report it as a missing artifact.
 For every configured learner document, verify that the current file is in the ZIP, its link opens

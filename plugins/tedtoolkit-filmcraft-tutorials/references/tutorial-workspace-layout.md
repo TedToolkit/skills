@@ -17,6 +17,7 @@ delta.
 ├── course.config.json
 ├── course-state.json
 ├── <course-outline>.md
+├── course-description.txt
 ├── practice.md
 ├── video-style.md
 ├── visual/                         # standalone course; series courses share ../series-standards/filmcraft-kit/
@@ -51,6 +52,7 @@ delta.
 │       ├── cover.png
 │       ├── sources/
 │       │   └── <lesson evidence files, screen recordings, VectorCraft diagrams>
+│       ├── description.txt
 │       └── video.mp4
 └── <generated-release>/
     ├── index.html
@@ -61,7 +63,9 @@ The outline filename and generated-release directory are project choices. The le
 are canonical. A standalone course README may be self-contained. A series course README follows the
 inheritance rule above and must not duplicate the shared charter. Create an artifact only when its
 owning stage has real content; do not create empty placeholders.
-For new courses, `practice.md` carries chapter Core checkpoints and the final Core completion task;
+For new courses, `practice.md` carries chapter Core checkpoints and the final Core completion task,
+and `course-description.txt` provides the concise plain-text course/collection description (listed
+in `course.config.json` under `learnerDocuments` alongside `practice.md`);
 an existing course may retain a differently named learner-facing practice document listed in
 `course.config.json` under `learnerDocuments`.
 
@@ -74,6 +78,7 @@ status source; lesson cards must not maintain another status field.
 | Artifact | Owner and meaning |
 | --- | --- |
 | `course-state.json` | `plan-tutorial-course` initializes identity and dependencies; stage owners advance it only through the packaged recorders. |
+| `course-description.txt` | `plan-tutorial-course`; concise plain-text course/collection description (ready for Bilibili/YouTube collections and course landing copy). See the [video description contract](tutorial-video-description.md). |
 | `video-style.md` | `design-tutorial` drafts or maintains the course video identity, inherited series rules, lesson variation, motion vocabulary, and visual references; `design-tutorial-visual-system` may seed selected course style drafts when a series visual request explicitly includes them. Review the contract with the first script and shot preview. See the [video style contract](tutorial-video-style.md). |
 | Shared FilmCraft kit (`.fcgt` templates, `.fcproj` template, presets, specimens, fonts) | `design-tutorial-visual-system` owns the series bundle in `series-standards/filmcraft-kit/` (or another declared path under `series-standards/`) when visual work is requested; `design-tutorial` reuses it or maintains `visual/` for a standalone course. Each course's `video-style.md` links the shared assets. See the [video style contract](tutorial-video-style.md). |
 | `cover-system.md` | `create-tutorial-cover`; reproducible course-wide layout, typography, palette, safe-area, and variation rules. |
@@ -89,6 +94,7 @@ status source; lesson cards must not maintain another status field.
 | `video-review.json` and `video-review/` | `prepare-video-review.mjs` generates input-bound clips, frames, media hashes, and an Unverified review template; `build-tutorial` inspects them and records beat observations in `video-shot-review.md`. These are production evidence, not another course state or timing plan. |
 | `video-source.json` and `filmcraft/` | `build-tutorial`; declares the editable FilmCraft project (`project`: `filmcraft/<lesson-id>.fcproj`), used shared `.fcgt`/`.fcproj` `templates`, and local `media` (screen recordings, VectorCraft SVGs/PNGs) for fingerprinting. |
 | `video.mp4` | `build-tutorial`; formal FilmCraft export with burned-in subtitles and the packaging workflow's publication signal. |
+| `description.txt` | `build-tutorial`; plain-text learner-facing video description (above-the-fold summary, verified `00:00` semantic chapter timestamps from `video.mp4`, key takeaways, exact `## Post-lesson question` from `lesson.md`, and optional prerequisites/resources) for video platforms and offline packaging. See the [video description contract](tutorial-video-description.md). |
 | `cover.png` | `create-tutorial-cover`; verified lesson-level poster created from the current formal video and lesson identity. |
 
 Starting at `script-draft`, the validator requires each `lesson.md` to contain exactly one non-empty
@@ -107,6 +113,9 @@ subtitles repeat speech and do not describe visual-only facts.
 The validator rejects duplicate or empty authored sections and checks that a packaged lesson
 shows the current text inside its marked section. Keep essential meaning in the main narration;
 the page section is not a substitute for an audio-description review when one is required.
+Keep `lessons/<lesson-id>/description.txt` (the learner-facing video description authored at
+`video-verified` and published in releases) distinct from `## Visual descriptions` (an optional
+accessibility supplement in `lesson.md`).
 
 Do not create a canonical `demo.md`. Record the teaching purpose and paths to demonstration evidence
 in `lesson.md`. Put short, exact learner-facing text or illustrative snippets directly in
@@ -152,7 +161,8 @@ The normal order is:
    with `narration.wav`, `.fcgt` templates, real screen recordings / VectorCraft diagrams, and
    burned-in subtitle graphics; hands the `.fcproj` to the human editor for GUI timeline refinement
    (cut points, breathing pauses, text/subtitle tweaks); then exports formal `video.mp4` with
-   burned-in subtitles, completes per-shot encoded review and input-bound beat evidence, and records
+   burned-in subtitles, completes per-shot encoded review and input-bound beat evidence, writes
+   `lessons/<lesson-id>/description.txt` from the verified `video.mp4` and `lesson.md`, and records
    `video-verified`.
 6. Course `cover-system.md` and `course-cover.png`, plus a verified lesson `cover.png` based on the
    current formal video.

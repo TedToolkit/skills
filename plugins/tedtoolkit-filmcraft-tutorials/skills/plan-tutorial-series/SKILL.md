@@ -167,6 +167,9 @@ For a new file-based series, create only real planning artifacts:
   that course READMEs would otherwise repeat unchanged;
 - root `course-series.json`: the machine-readable identity, outcomes, course tiers, direct
   prerequisite capabilities, briefs, shared cases, and release waves;
+- optional `series-description.txt`: a concise plain-text series collection description derived
+  from the series `README.md` following the
+  [tutorial video description contract](../../references/tutorial-video-description.md);
 - `course-briefs/<course-id>.md`: each course's audience slice, problem chain, exit capability,
   Core completion outcome and any optional Extension route outcomes with evidence, owned outcomes,
   prerequisites and supplied capabilities, excluded scope, case use, and handoff questions. Every

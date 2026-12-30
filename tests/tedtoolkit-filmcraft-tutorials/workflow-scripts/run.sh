@@ -11,6 +11,7 @@ node --test "$repo_root/tests/tedtoolkit-filmcraft-tutorials/visual-beat-review.
 node --test "$repo_root/tests/tedtoolkit-filmcraft-tutorials/shot-mapping.test.mjs"
 node --test "$repo_root/tests/tedtoolkit-filmcraft-tutorials/video-source.test.mjs"
 node --test "$repo_root/tests/tedtoolkit-filmcraft-tutorials/release-archive.test.mjs"
+node --test "$repo_root/tests/tedtoolkit-filmcraft-tutorials/video-description.test.mjs"
 fixture=$(mktemp -d)
 trap 'rm -rf -- "$fixture"' EXIT
 
@@ -191,7 +192,7 @@ cat >"$course/course.config.json" <<'EOF'
   "slug": "workflow-fixture",
   "contentLanguage": "en",
   "outline": "course.md",
-  "learnerDocuments": ["practice.md"],
+  "learnerDocuments": ["course-description.txt", "practice.md"],
   "video": {
     "aspectRatio": "16:9",
     "width": 1920,
@@ -230,6 +231,10 @@ cat >"$course/course-state.json" <<'EOF'
 EOF
 
 printf '# Course\n' >"$course/course.md"
+cat >"$course/course-description.txt" <<'EOF'
+Learn the workflow from problem to verified implementation.
+Core route delivers a complete working example; extensions cover edge cases.
+EOF
 cat >"$course/practice.md" <<'EOF'
 # Core practice
 
@@ -268,6 +273,11 @@ mv "$course/practice.md" "$fixture/practice.saved"
 missing_practice_output=$(node "$scripts/validate-course.mjs" "$course" 2>&1 || true)
 grep -Fq 'LEARNER_DOCUMENTS: learner document does not exist: practice.md' <<<"$missing_practice_output"
 mv "$fixture/practice.saved" "$course/practice.md"
+cp "$course/course-description.txt" "$fixture/course-description.saved"
+printf '# Heading not allowed\nBody\n' >"$course/course-description.txt"
+bad_course_desc_output=$(node "$scripts/validate-course.mjs" "$course" 2>&1 || true)
+grep -Fq 'COURSE_DESCRIPTION: course-description.txt must be plain text without Markdown ATX headings' <<<"$bad_course_desc_output"
+mv "$fixture/course-description.saved" "$course/course-description.txt"
 
 printf '# Lesson outline\n\nA problem leads to an observation and a usable conclusion.\n' >"$course/lessons/lesson-01/lesson-outline.md"
 node "$scripts/record-course-stage.mjs" "$course" lesson-01 outline-draft >/dev/null
@@ -523,7 +533,42 @@ sed -i '/^| Beat S01.2 /s/| Pass |/| Unverified |/' "$course/lessons/lesson-01/v
 unverified_beat_output=$(node "$scripts/record-course-stage.mjs" "$course" lesson-01 video-verified 2>&1 || true)
 grep -Fq 'Unverified or Fail cannot advance video-verified' <<<"$unverified_beat_output"
 cp "$fixture/video-shot-review.saved" "$course/lessons/lesson-01/video-shot-review.md"
+missing_desc_output=$(node "$scripts/record-course-stage.mjs" "$course" lesson-01 video-verified 2>&1 || true)
+grep -Fq 'missing required artifact: lessons/lesson-01/description.txt' <<<"$missing_desc_output"
+cat >"$course/lessons/lesson-01/description.txt" <<'EOF'
+See how the workflow fixture verifies a complete lesson.
+
+00:00 Problem setup
+00:30 Verified result
+
+Question
+Unrelated question?
+EOF
+mismatch_desc_output=$(node "$scripts/record-course-stage.mjs" "$course" lesson-01 video-verified 2>&1 || true)
+grep -Fq 'description.txt must include the current ## Post-lesson question' <<<"$mismatch_desc_output"
+cat >"$course/lessons/lesson-01/description.txt" <<'EOF'
+See how the workflow fixture verifies a complete lesson.
+
+00:00 Problem setup
+00:30 Verified result
+
+Takeaways
+- Keep evidence alongside the verified output.
+
+Question
+What did this lesson demonstrate?
+EOF
 node "$scripts/record-course-stage.mjs" "$course" lesson-01 video-verified >/dev/null
+node -e '
+const state=require(process.argv[1]);
+if (state.lessons[0].records["video-verified"].videoDescriptionRequired !== true) process.exit(1);
+' "$course/course-state.json"
+node "$scripts/validate-course.mjs" "$course" >/dev/null
+cp "$course/lessons/lesson-01/description.txt" "$fixture/description.saved"
+printf '\nExtra unverified line.\n' >>"$course/lessons/lesson-01/description.txt"
+stale_desc_output=$(node "$scripts/validate-course.mjs" "$course" 2>&1 || true)
+grep -Fq 'video-verified: fingerprint changed: lessons/lesson-01/description.txt' <<<"$stale_desc_output"
+mv "$fixture/description.saved" "$course/lessons/lesson-01/description.txt"
 node "$scripts/validate-course.mjs" "$course" >/dev/null
 cp "$course/lessons/lesson-01/filmcraft/lesson-01.fcproj" "$fixture/lesson-01.saved.fcproj"
 printf '/* human timeline tweak */\n' >>"$course/lessons/lesson-01/filmcraft/lesson-01.fcproj"
@@ -560,15 +605,26 @@ node "$scripts/validate-course.mjs" "$course" >/dev/null
 
 cp "$course/lessons/lesson-01/video.mp4" "$course/release/lessons/lesson-01/video.mp4"
 cp "$course/lessons/lesson-01/cover.png" "$course/release/lessons/lesson-01/cover.png"
+cp "$course/lessons/lesson-01/description.txt" "$course/release/lessons/lesson-01/description.txt"
 cp "$course/course-cover.png" "$course/release/course-cover.png"
+cp "$course/course-description.txt" "$course/release/course-description.txt"
 cp "$course/practice.md" "$course/release/practice.md"
 cat >"$course/release/index.html" <<'EOF'
 <!doctype html>
 <img src="course-cover.png" alt="Workflow fixture course cover">
+<a href="course-description.txt">Course overview</a>
 <a href="practice.md">Core practice and final task</a>
 <video controls poster="lessons/lesson-01/cover.png">
   <source src="lessons/lesson-01/video.mp4" type="video/mp4">
 </video>
+<section data-lesson-description="lesson-01">
+  <h2>Lesson description</h2>
+  <p>See how the workflow fixture verifies a complete lesson.</p>
+  <ul>
+    <li>00:00 Problem setup</li>
+    <li>00:30 Verified result</li>
+  </ul>
+</section>
 <section data-post-lesson-question="lesson-01">
   <h2>Post-lesson question</h2>
   <p>What did this lesson demonstrate?</p>
@@ -616,9 +672,23 @@ cp "$fixture/index.saved" "$course/release/index.html"
 node "$scripts/validate-course.mjs" "$course" >/dev/null
 
 cp "$course/release/index.html" "$fixture/index.saved"
+sed -i 's/data-lesson-description/data-omitted-lesson-description/' "$course/release/index.html"
+lesson_desc_output=$(node "$scripts/validate-course.mjs" "$course" 2>&1 || true)
+grep -Fq 'RELEASE_COVERAGE [lesson-01]: index.html does not expose the current lesson description and verified chapters' <<<"$lesson_desc_output"
+cp "$fixture/index.saved" "$course/release/index.html"
+node "$scripts/validate-course.mjs" "$course" >/dev/null
+
+cp "$course/release/index.html" "$fixture/index.saved"
 sed -i 's/data-visual-descriptions/data-omitted-descriptions/' "$course/release/index.html"
 visual_marker_output=$(node "$scripts/validate-course.mjs" "$course" 2>&1 || true)
 grep -Fq 'RELEASE_COVERAGE [lesson-01]: index.html does not expose the current visual descriptions' <<<"$visual_marker_output"
+cp "$fixture/index.saved" "$course/release/index.html"
+node "$scripts/validate-course.mjs" "$course" >/dev/null
+
+cp "$course/release/index.html" "$fixture/index.saved"
+sed -i 's/data-lesson-description/data-omitted-lesson-description/' "$course/release/index.html"
+lesson_desc_output=$(node "$scripts/validate-course.mjs" "$course" 2>&1 || true)
+grep -Fq 'RELEASE_COVERAGE [lesson-01]: index.html does not expose the current lesson description and verified chapters' <<<"$lesson_desc_output"
 cp "$fixture/index.saved" "$course/release/index.html"
 node "$scripts/validate-course.mjs" "$course" >/dev/null
 

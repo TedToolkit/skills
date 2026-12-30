@@ -80,7 +80,8 @@ try {
       (!approvalSource || approvalSource.trim() === "")) {
     throw new Error(`${targetStage} requires --approval-source with explicit human approval evidence`);
   }
-  const artifactErrors = validateLessonArtifacts(root, lesson, targetStage);
+  const stageOptions = targetStage === "video-verified" ? { requireVideoDescription: true } : {};
+  const artifactErrors = validateLessonArtifacts(root, lesson, targetStage, stageOptions);
   if (artifactErrors.length) throw new Error(artifactErrors.map((item) => item.message).join("; "));
   if (targetStage === "storyboard-final") {
     const storyboard = safeCoursePath(root, `lessons/${lesson.id}/storyboard.md`).absolute;
@@ -115,7 +116,7 @@ try {
   const sourceDependencies = targetStage === "video-verified" &&
     lesson.records["script-draft"]?.videoSourceRequired === true
     ? await fingerprintVideoSources(root, lesson.id, lesson.sourcePaths || []) : undefined;
-  const fingerprints = await fingerprintFiles(root, requiredLessonFiles(lesson, targetStage));
+  const fingerprints = await fingerprintFiles(root, requiredLessonFiles(lesson, targetStage, stageOptions));
 
   for (const stage of Object.keys(lesson.records)) {
     if (stageIndex(stage) >= targetIndex) delete lesson.records[stage];
@@ -133,6 +134,7 @@ try {
     ...(targetStage === "script-draft" ? { shotMappingRequired: true } : {}),
     ...(targetStage === "script-draft" ? { videoSourceRequired: true } : {}),
     ...(targetStage === "storyboard-final" ? { visualBeatReviewRequired: true } : {}),
+    ...(targetStage === "video-verified" ? { videoDescriptionRequired: true } : {}),
     ...(visualDependencies ? { visualDependencies } : {}),
     ...(sourceDependencies ? { sourceDependencies } : {}),
     fingerprints,

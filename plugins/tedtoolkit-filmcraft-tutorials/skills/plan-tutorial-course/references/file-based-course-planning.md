@@ -1,8 +1,9 @@
 # File-based course planning
 
 Read this reference only when creating or changing a file-based tutorial course. Follow the shared
-[tutorial workspace contract](../../../references/tutorial-workspace-layout.md) and
-[course state contract](../../../references/tutorial-course-state.md). Resolve the packaged
+[tutorial workspace contract](../../../references/tutorial-workspace-layout.md),
+[course state contract](../../../references/tutorial-course-state.md), and
+[tutorial video description contract](../../../references/tutorial-video-description.md). Resolve the packaged
 [`validate-course.mjs`](../../../scripts/validate-course.mjs) relative to the loaded skill; a missing
 linked resource is a stop condition.
 
@@ -76,15 +77,24 @@ inherited chapter level, lesson type, estimated duration, post-lesson question, 
 sources. Create lesson cards only when the user requests a navigable per-lesson workspace. Keep
 course-wide voice and audience briefs outside the read-aloud text.
 
+For a new course, also write `course-description.txt` at the course root as a concise plain-text
+course/collection description (about 200–400 characters in `contentLanguage`, ready for Bilibili
+collections, YouTube playlists, or course landing copy) following the
+[tutorial video description contract](../../../references/tutorial-video-description.md): no
+Markdown `#` headings, no code fences, and no internal planning audits. List both
+`course-description.txt` and `practice.md` in `course.config.json` under `learnerDocuments`
+(for example, `"learnerDocuments": ["course-description.txt", "practice.md"]`), preserving any
+existing learner documents in that array.
+
 For a new course, write one learner-facing `practice.md` with every chapter Core-route checkpoint
 and the final Core completion task. Give each task its outcome IDs, inputs or constraints, action,
 expected evidence, acceptance conditions, and self-check guidance for likely errors. Keep authoring
 rationale in the outline. Link `practice.md` from the course README and list it in
-`course.config.json` as `"learnerDocuments": ["practice.md"]`; preserve any existing learner
-documents in that array. For an existing course that already has a learner-facing practice document,
-reuse its path rather than duplicating tasks. The packaging workflow must copy and link every listed
-document. These tasks are curriculum evidence, not lesson production states; do not add them to
-`course-state.json` or turn a static post-lesson question into a scored gate.
+`course.config.json` `learnerDocuments` alongside `course-description.txt`. For an existing course
+that already has a learner-facing practice document, reuse its path rather than duplicating tasks.
+The packaging workflow must copy and link every listed document. These tasks are curriculum evidence,
+not lesson production states; do not add them to `course-state.json` or turn a static post-lesson
+question into a scored gate.
 
 Run the packaged validator after writing the outline and initial state. A planned course must pass
 configuration, identity, dependency-graph, path, and state-shape checks before handoff.
